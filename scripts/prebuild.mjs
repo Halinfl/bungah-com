@@ -61,6 +61,41 @@ for (const rel of ["public/02-airframe/cad/m35e-frame.stl", "public/files/02-air
   if (statSync(p).size !== stl.bytes) fail(rel + " byte size differs from manifest frame_stl.bytes");
 }
 
+// ---- Drift guard: byte-compare mirrored artifacts against Halinfl/bungah-m35e pinned at 77b1031 ----
+// Note: legal.md lives at the repo root upstream (08-legal/legal.md does not exist at 77b1031).
+const UPSTREAM_PIN = "77b1031";
+const UPSTREAM_BASE = "https://raw.githubusercontent.com/Halinfl/bungah-m35e/" + UPSTREAM_PIN + "/";
+const MIRRORED = [
+  ["BUILD-GUIDE.md", ["public/BUILD-GUIDE.md", "public/files/BUILD-GUIDE.md"]],
+  ["KNOWN-ISSUES.md", ["public/KNOWN-ISSUES.md", "public/files/KNOWN-ISSUES.md"]],
+  ["legal.md", ["public/legal.md", "public/files/legal.md"]],
+  ["02-airframe/cad/m35e-frame.stl", ["public/02-airframe/cad/m35e-frame.stl", "public/files/02-airframe/cad/m35e-frame.stl"]],
+];
+let compared = 0;
+for (const [upstream, locals] of MIRRORED) {
+  let remote;
+  try {
+    const res = await fetch(UPSTREAM_BASE + upstream);
+    if (!res.ok) fail("upstream fetch failed: " + UPSTREAM_BASE + upstream + " HTTP " + res.status);
+    remote = Buffer.from(await res.arrayBuffer());
+  } catch (e) {
+    fail("upstream fetch error: " + UPSTREAM_BASE + upstream + " " + (e && e.message));
+  }
+  const remoteSha = createHash("sha256").update(remote).digest("hex");
+  for (const rel of locals) {
+    const lp = resolve(root, rel);
+    if (!existsSync(lp)) fail("local mirror missing: " + rel);
+    const local = readFileSync(lp);
+    if (!local.equals(remote)) {
+      fail("DRIFT: " + rel + " differs from Halinfl/bungah-m35e@" + UPSTREAM_PIN + ":" + upstream +
+        " (local sha256 " + createHash("sha256").update(local).digest("hex") + ", upstream sha256 " + remoteSha + ")");
+    }
+    compared++;
+    console.log("prebuild: identical " + rel + " == " + UPSTREAM_PIN + ":" + upstream + " (sha256 " + remoteSha.slice(0, 12) + "…)");
+  }
+}
+console.log("prebuild: drift guard OK, " + compared + " local copies byte-identical to Halinfl/bungah-m35e@" + UPSTREAM_PIN);
+
 // ---- W1: build info ----
 let commit;
 try {

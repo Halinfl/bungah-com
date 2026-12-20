@@ -46,7 +46,7 @@ export default function Overview() {
             </p>
             <div className="hero-cta-primary" style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
               <a
-                href="/files/BUILD-GUIDE.md"
+                href="/BUILD-GUIDE.md"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -65,7 +65,7 @@ export default function Overview() {
               </a>
               <div className="hero-cta-stl" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
                 <a
-                  href="/files/02-airframe/cad/m35e-frame.stl"
+                  href="/02-airframe/cad/m35e-frame.stl"
                   download
                   style={{
                     display: "inline-flex",
@@ -89,7 +89,7 @@ export default function Overview() {
                 </span>
               </div>
               <a
-                href="/files/KNOWN-ISSUES.md"
+                href="/KNOWN-ISSUES.md"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",

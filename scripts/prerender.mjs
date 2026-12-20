@@ -1,49 +1,69 @@
-// Build-time prerender: injects the server-rendered Overview page into dist/index.html
-// so the static HTML served at https://bungah.com/ contains the full page content
-// (not an empty <div id="root"></div>). The browser then mounts with createRoot(),
-// which replaces this markup, so there is no hydration step.
-// Also stamps the build id: <meta name="build" content="<short-sha>"> in <head>,
-// and writes dist/build.json {"commit":"<short-sha>","built":"<ISO-8601 UTC>"}.
-import { readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
+// Build-time prerender:
+//  - renders "/" into dist/index.html and "/build-files" into dist/build-files/index.html
+//    (plus dist/build-files.html) so curl gets the real page HTML for each route.
+//  - stamps <meta name="build" content="<short-sha>"> in <head> of every prerendered page.
+//  - writes dist/build.json {commit, built, stl_sha256, hex_sha256}.
+//  - writes dist/llms.txt with a build header block above the existing public/llms.txt.
+// Build id and hashes come from src/generated/build-info.json (written by prebuild) and public/manifest.json.
+import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync } from "node:fs";
+import { resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { execSync } from "node:child_process";
 
 const root = resolve(import.meta.dirname, "..");
 const indexPath = resolve(root, "dist/index.html");
 const ssrDir = resolve(root, "dist-ssr");
 
-function shortSha() {
-  try {
-    return execSync("git rev-parse --short=7 HEAD", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
-  } catch {
-    const fromEnv = process.env.VERCEL_GIT_COMMIT_SHA;
-    if (fromEnv) return fromEnv.slice(0, 7);
-    throw new Error("Cannot determine git short SHA for build metadata");
-  }
-}
-
 try {
-  const entry = ["entry-server.js", "entry-server.mjs"]
-    .map((f) => resolve(ssrDir, f))
-    .find((f) => existsSync(f));
+  const entry = ["entry-server.js", "entry-server.mjs"].map((f) => resolve(ssrDir, f)).find((f) => existsSync(f));
   if (!entry) throw new Error("SSR bundle not found in dist-ssr/");
   const { render } = await import(pathToFileURL(entry).href);
-  let appHtml = render("/");
-  // One tag per line so line-based checks (grep) see each string on its own line.
-  appHtml = appHtml.replace(/></g, ">\n<");
 
-  const sha = shortSha();
-  let html = readFileSync(indexPath, "utf8");
+  const info = JSON.parse(readFileSync(resolve(root, "src/generated/build-info.json"), "utf8"));
+  const manifest = JSON.parse(readFileSync(resolve(root, "public/manifest.json"), "utf8"));
+  const stl = manifest.frame_stl;
+  const hex = manifest.firmware_hex;
+  const sha = info.commit;
+  const template = readFileSync(indexPath, "utf8");
   const empty = '<div id="root"></div>';
-  if (!html.includes(empty)) throw new Error("dist/index.html does not contain an empty root div");
-  html = html.replace(/[ \t]*<meta name="build"[^>]*>\n?/g, "");
-  if (!html.includes("</head>")) throw new Error("dist/index.html has no </head>");
-  html = html.replace("</head>", '  <meta name="build" content="' + sha + '" />\n  </head>');
-  const out = html.replace(empty, '<div id="root">\n' + appHtml + "\n</div>");
-  writeFileSync(indexPath, out);
-  writeFileSync(resolve(root, "dist/build.json"), JSON.stringify({ commit: sha, built: new Date().toISOString().replace(/\.\d{3}Z$/, "Z") }) + "\n");
-  console.log("prerender: injected " + appHtml.length + " chars into dist/index.html; build " + sha);
+  if (!template.includes(empty)) throw new Error("dist/index.html does not contain an empty root div");
+
+  const page = (url) => {
+    let appHtml = render(url);
+    // One tag per line so line-based checks (grep) see each string on its own line.
+    appHtml = appHtml.replace(/></g, ">\n<");
+    let html = template.replace(/[ \t]*<meta name="build"[^>]*>\n?/g, "");
+    if (!html.includes("</head>")) throw new Error("dist/index.html has no </head>");
+    html = html.replace("</head>", '  <meta name="build" content="' + sha + '" />\n  </head>');
+    return html.replace(empty, '<div id="root">\n' + appHtml + "\n</div>");
+  };
+
+  writeFileSync(indexPath, page("/"));
+  const bf = page("/build-files");
+  mkdirSync(dirname(resolve(root, "dist/build-files/index.html")), { recursive: true });
+  writeFileSync(resolve(root, "dist/build-files/index.html"), bf);
+  writeFileSync(resolve(root, "dist/build-files.html"), bf);
+
+  writeFileSync(
+    resolve(root, "dist/build.json"),
+    JSON.stringify({ commit: sha, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
+  );
+
+  const llmsSrc = readFileSync(resolve(root, "public/llms.txt"), "utf8");
+  const header = [
+    "# Build",
+    "- build: build " + sha,
+    "- commit: " + sha,
+    "- built: " + info.built,
+    "- stl: " + stl.filename + " sha256 " + stl.sha256 + " (" + stl.bytes + " bytes, " + stl.triangles + " tris, " + (stl.watertight ? "watertight" : "NOT watertight") + ")",
+    "- hex: " + hex.filename + " sha256 " + hex.sha256 + " (" + hex.firmware_version + ", source " + hex.source_commit_short + ")",
+    "- Build guide: https://bungah.com/BUILD-GUIDE.md",
+    "- Download STL: https://bungah.com/02-airframe/cad/m35e-frame.stl",
+    "- Known issues: https://bungah.com/KNOWN-ISSUES.md",
+    "",
+    "",
+  ].join("\n");
+  writeFileSync(resolve(root, "dist/llms.txt"), header + llmsSrc);
+  console.log("prerender: / and /build-files prerendered; build.json + llms.txt written; build " + sha);
 } finally {
   rmSync(ssrDir, { recursive: true, force: true });
 }

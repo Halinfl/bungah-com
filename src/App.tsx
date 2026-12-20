@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { FOOTER_BUILD_LINE } from "./data/artifacts";
 import { BANNER, C, DISPLAY, GITHUB_ISSUES, GITHUB_REPO, MONO, SANS, TABS } from "./data/site";
 import { Mono, wrap } from "./components/ui";
 import Overview from "./pages/Overview";
@@ -145,6 +146,9 @@ export default function App() {
             </a>
           </div>
 
+          <p className="footer-build-id" style={{ margin: "20px 0 0", fontFamily: MONO, fontSize: 12.5, color: "#8B919C", letterSpacing: "0.02em" }}>
+            {FOOTER_BUILD_LINE}
+          </p>
           <div style={{ marginTop: 24, borderTop: "1px solid " + C.hairDark, paddingTop: 12 }}>
             <button
               type="button"

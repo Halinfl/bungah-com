@@ -1,6 +1,7 @@
 import { useEffect, useState, type ChangeEvent, type CSSProperties } from "react";
 import { C, DISPLAY, FILES, MONO, RENDER_LABEL, SANS, STL_PREVIEW, ZIP_URL, fileUrl, GITHUB_REPO, GITHUB_ISSUES, type FileKind } from "../data/site";
 import { Brackets, Btn, CadSheet, H2, Lead, Mono, Pill, wrap } from "../components/ui";
+import { GH_ISSUES, HEX, HEX_FACTS_LINE, STL_FACTS_LINE } from "../data/artifacts";
 
 export default function BuildFiles() {
   const [fileKind, setFileKind] = useState<"All" | FileKind>("All");
@@ -95,6 +96,17 @@ export default function BuildFiles() {
             <Pill dark>HARDWARE · CERN-OHL-S-2.0</Pill>
             <Pill dark>DOCS · CC-BY-SA-4.0</Pill>
           </div>
+          <nav className="build-files-entry-links" aria-label="Start here" style={{ display: "flex", flexWrap: "wrap", gap: 18, margin: "0 0 18px", fontSize: 15 }}>
+            <a href="/BUILD-GUIDE.md" style={{ color: C.amber, fontWeight: 600 }}>
+              Build guide
+            </a>
+            <a href="/KNOWN-ISSUES.md" style={{ color: C.amber, fontWeight: 600 }}>
+              Known issues
+            </a>
+            <a href="https://github.com/Halinfl/bungah-m35e/issues" target="_blank" rel="noopener noreferrer" style={{ color: C.amber, fontWeight: 600 }}>
+              issues on GitHub ↗
+            </a>
+          </nav>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
             <Btn dark kind="amber" href={ZIP_URL} download="bungah-m35e-v0.1-prototype.zip">
               Download All v0.1 Files (.zip)
@@ -149,6 +161,35 @@ export default function BuildFiles() {
               <Btn kind="glass" href={fileUrl("02-airframe/cad/frame.scad")} download>
                 Download frame.scad
               </Btn>
+            </div>
+            <p className="stl-facts" style={{ fontFamily: MONO, fontSize: 13, color: C.muted, margin: "12px 0 0" }}>
+              <a href="/02-airframe/cad/m35e-frame.stl" download style={{ color: "inherit" }}>
+                {STL_FACTS_LINE}
+              </a>
+            </p>
+            <div className="hex-facts" style={{ marginTop: 22, padding: "16px 18px", border: "1px solid " + C.line, borderRadius: 16, background: C.white }}>
+              <Mono color={C.amberInk}>Firmware · INAV release hex</Mono>
+              <div style={{ marginTop: 10 }}>
+                <Btn href={HEX.download_url} download={HEX.filename}>
+                  {"Download " + HEX.filename}
+                </Btn>
+              </div>
+              <p style={{ fontFamily: MONO, fontSize: 13, color: C.muted, margin: "12px 0 0" }}>{HEX_FACTS_LINE}</p>
+              <p style={{ fontSize: 14, color: C.text, margin: "6px 0 0" }}>default path = flash this; build from source only if you modify.</p>
+            </div>
+            <div className="gh-issues" style={{ marginTop: 22 }}>
+              <Mono color={C.amberInk}>GitHub issues · generated at build from Halinfl/bungah-m35e</Mono>
+              <ul style={{ listStyle: "none", padding: 0, margin: "10px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
+                {GH_ISSUES.map((i) => (
+                  <li key={i.number} style={{ fontSize: 14, color: C.text }}>
+                    <a href={"https://github.com/Halinfl/bungah-m35e/issues/" + i.number} target="_blank" rel="noopener noreferrer" style={{ color: C.amberInk, fontWeight: 600 }}>
+                      {"#" + i.number}
+                    </a>{" "}
+                    {i.title}{" "}
+                    <span style={{ fontFamily: MONO, fontSize: 12, color: C.muted }}>{"[" + i.labels.join(", ") + "] · " + i.state.toLowerCase()}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginBottom: 18 }}>

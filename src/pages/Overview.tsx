@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { HERO_STL_LINE, STL } from "../data/artifacts";
 import { BINARY, C, DISPLAY, GITHUB_ISSUES, GITHUB_REPO, MONO, RENDER_LABEL, ROADMAP, SCENARIOS, SPARES } from "../data/site";
 import { Brackets, Btn, H2, Lead, Mono, Pill, Render, Serif, wrap } from "../components/ui";
 
@@ -84,8 +85,8 @@ export default function Overview() {
                 >
                   Download STL
                 </a>
-                <span className="hero-stl-sha" style={{ fontFamily: MONO, fontSize: 11.5, color: C.mutedDark, whiteSpace: "nowrap" }} title="sha256 9792596ac578013f600ac73a752c8cfe0a6124c492caa27408ef0d1da396e4d6">
-                  sha256 9792596a…e4d6 · 5,956 tris · watertight
+                <span className="hero-stl-sha" style={{ fontFamily: MONO, fontSize: 11.5, color: C.mutedDark, whiteSpace: "nowrap" }} title={"sha256 " + STL.sha256}>
+                  {HERO_STL_LINE}
                 </span>
               </div>
               <a

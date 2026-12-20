@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type CSSProperties } from "react";
+import { GH_ISSUES, GH_OPEN_ISSUES } from "../data/artifacts";
 import { BOM, C, DISPLAY, GITHUB_ISSUES, ISSUES, MONO, ROADMAP, SANS } from "../data/site";
 import { Brackets, CadSheet, H2, Lead, MassGauge, Mono, Pill, wrap } from "../components/ui";
 
@@ -67,6 +68,7 @@ export default function Specs() {
               NEVER FLOWN
             </Pill>
             <Pill dark>7 OPEN ISSUES</Pill>
+            <Pill dark>{GH_OPEN_ISSUES + " OPEN ON GITHUB"}</Pill>
           </div>
         </div>
       </section>
@@ -286,6 +288,20 @@ export default function Specs() {
               Track &amp; report bugs on GitHub ↗
             </a>
           </p>
+          <div className="gh-issues" style={{ margin: "0 0 20px", border: "1px solid " + C.hairDark, borderRadius: 16, padding: "14px 18px" }}>
+            <Mono color={C.amber}>GitHub issues · generated at build from Halinfl/bungah-m35e</Mono>
+            <ul style={{ listStyle: "none", padding: 0, margin: "10px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
+              {GH_ISSUES.map((i) => (
+                <li key={i.number} style={{ fontSize: 14 }}>
+                  <a href={"https://github.com/Halinfl/bungah-m35e/issues/" + i.number} target="_blank" rel="noopener noreferrer" style={{ color: C.amber, fontWeight: 600 }}>
+                    {"#" + i.number}
+                  </a>{" "}
+                  {i.title}{" "}
+                  <span style={{ fontFamily: MONO, fontSize: 12, color: C.mutedDark }}>{"[" + i.labels.join(", ") + "] · " + i.state.toLowerCase()}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {ISSUES.map((it) => {
               const open = openIssue === it.n;

@@ -6,6 +6,10 @@
         {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
         }
       ]
     },
@@ -15,19 +19,6 @@
         {
           "key": "Content-Type",
           "value": "application/json; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/issues.json",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/json; charset=utf-8"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
         }
       ]
     },
@@ -61,6 +52,50 @@
           "value": "application/json; charset=utf-8"
         }
       ]
+    },
+    {
+      "source": "/build-files",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/build-files/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/build-files/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/issues.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=0, must-revalidate"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -78,14 +113,6 @@
     },
     {
       "source": "/testers",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/build-files",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/build-files/",
       "destination": "/index.html"
     },
     {

@@ -7,7 +7,8 @@
     "dev": "vite --host 127.0.0.1 --port 4173",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "prebuild": "node scripts/prebuild.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

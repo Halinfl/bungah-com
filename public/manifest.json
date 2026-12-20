@@ -50,7 +50,10 @@
     "label": "CAD RENDER — UNBUILT PROTOTYPE · ZERO PARTS WEIGHED",
     "printed": false,
     "weighed": false,
-    "sha256": "9792596ac578013f600ac73a752c8cfe0a6124c492caa27408ef0d1da396e4d6"
+    "sha256": "9792596ac578013f600ac73a752c8cfe0a6124c492caa27408ef0d1da396e4d6",
+    "filename": "m35e-frame.stl",
+    "root_path": "/02-airframe/cad/m35e-frame.stl",
+    "bytes": 297884
   },
   "roadmap": {
     "file": "/files/ROADMAP.md",
@@ -234,6 +237,8 @@
     "inav_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
     "target": "JHEF405PRO",
     "license": "GPL-3.0",
-    "hardware_verified": false
+    "hardware_verified": false,
+    "firmware_version": "INAV 9.1.0",
+    "source_commit_short": "e519b69b"
   }
 }

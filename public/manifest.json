@@ -223,5 +223,17 @@
   },
   "github_repo": "https://github.com/Halinfl/bungah-m35e",
   "github_issues_url": "https://github.com/Halinfl/bungah-m35e/issues",
-  "github_issues_api": "https://api.github.com/repos/Halinfl/bungah-m35e/issues"
+  "github_issues_api": "https://api.github.com/repos/Halinfl/bungah-m35e/issues",
+  "firmware_hex": {
+    "filename": "inav_9.1.0_JHEF405PRO_M35E.hex",
+    "sha256": "5dda91d5debcbf31b7054890dda3783431307db4c0fe60f58cbc4ef215364288",
+    "bytes": 1713301,
+    "release_url": "https://github.com/Halinfl/bungah-m35e/releases/tag/v0.1-prototype",
+    "download_url": "https://github.com/Halinfl/bungah-m35e/releases/download/v0.1-prototype/inav_9.1.0_JHEF405PRO_M35E.hex",
+    "inav_tag": "9.1.0",
+    "inav_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+    "target": "JHEF405PRO",
+    "license": "GPL-3.0",
+    "hardware_verified": false
+  }
 }

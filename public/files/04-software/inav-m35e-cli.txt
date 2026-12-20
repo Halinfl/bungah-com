@@ -1,9 +1,9 @@
 # ==============================================================================
-# LABEL: M35-E v0.1-prototype INAV CLI DIFF (target INAV 9.1.0, PROTOTYPE, NEVER FLOWN)
+# LABEL: M35-E v0.1-prototype INAV CLI DIFF (INAV 9.1.0, PROTOTYPE, NEVER FLOWN)
 # AIRFRAME: M35-E 3.5in FDM PAHT-CF/PET-CF (245-260 g expected AUW, unweighed prototype; w/ 4S 850mAh 95C LiHV)
 # FC/ESC:   JHEMCU GHF405 PRO Bluejay 40A 3-6S AIO (STM32F405, 5 UARTs, Baro)
-# TARGET:   INAV target JHEF405PRO (unofficial target; no JHEF405PRO .hex is shipped in INAV releases)
-#           -> build JHEF405PRO from INAV 9.1.0 source, or verify a community build; see BUILD-GUIDE.md Section 3
+# TARGET:   INAV 9.1.0 / JHEF405PRO (unofficial SKIP_RELEASES target; flash release hex
+#           inav_9.1.0_JHEF405PRO_M35E.hex or build from INAV 9.1.0 source; see BUILD-GUIDE.md Section 3)
 # RX:       RadioMaster RP1 V2 ExpressLRS 2.4GHz (CRSF on UART2)
 # GNSS:     HGLRC M100-5883 / Sub M10Q-5883 (UBLOX on UART1 + QMC5883L on I2C1)
 # VIDEO:    Caddx Ant 4:3 + HGLRC Zeus Nano 350mW / Sub TBS Pro32 Nano (SmartAudio UART3)
@@ -12,19 +12,27 @@
 #           without completing 07-manufacturing/assembly.md Bench & Flight Cards.
 # ==============================================================================
 
-defaults nosave
+defaults noreboot
 
-# --- BOARD & MIXER ---
-mixer QUADX
+# --- BOARD & MIXER (QUADX, INAV 9.1.0) ---
+mixer_profile 1
+set platform_type = MULTIROTOR
 mmix reset
-set motor_pwm_protocol = DSHOT300
-set dshot_bidir = ON
-# T-Motor Pacer 1604 3800KV is 12N14P (14 magnet poles); INAV default is 14
-set motor_poles = 14
-set rpm_gyro_filter_enabled = ON
+mmix 0  1.000 -1.000  1.000 -1.000
+mmix 1  1.000 -1.000 -1.000  1.000
+mmix 2  1.000  1.000  1.000  1.000
+mmix 3  1.000  1.000 -1.000 -1.000
 
-# --- MANDATORY 80% OUTPUT CAP: throttle_scale is a valid INAV setting (0-1, default 1.0; verified in INAV 9.1.0 settings.yaml) ---
+set motor_pwm_protocol = DSHOT300
+# T-Motor Pacer 1604 3800KV is 12N14P (14 magnet poles); INAV 9.1.0 default is 14
+set motor_poles = 14
+# Enable RPM filter only after verifying ESC telemetry on the bench (INAV 9.1.0 uses ESC telemetry, not Betaflight dshot_bidir)
+# feature RPM_FILTERS
+# set rpm_gyro_filter_enabled = ON
+
+# --- MANDATORY 80% OUTPUT CAP: throttle_scale is a valid INAV 9.1.0 battery_profile setting (0-1, default 1.0) ---
 # --- 0.80 caps peak 4-motor draw near the corpus 80% point (~44.26 A incl. avionics) vs the 80.75 A pack rating ---
+battery_profile 1
 set throttle_scale = 0.80
 
 # --- SERIAL PORTS (VERIFY AGAINST JHEMCU GHF405 PRO SILKSCREEN AT BENCH) ---
@@ -42,6 +50,7 @@ feature OSD
 feature CURRENT_METER
 feature VBAT
 feature BLACKBOX
+feature GEOZONE
 
 # --- RECEIVER (ELRS CRSF) ---
 set receiver_type = SERIAL
@@ -49,7 +58,7 @@ set serialrx_provider = CRSF
 set rssi_source = AUTO
 
 # --- GNSS & COMPASS (GPS-ONLY POSHOLD; NO OPTICAL FLOW) ---
-set gps_provider = UBLOX7
+set gps_provider = UBLOX
 set gps_sbas_mode = AUTO
 set gps_auto_config = ON
 set gps_min_sats = 8
@@ -57,7 +66,7 @@ set mag_hardware = QMC5883
 set align_mag = CW270FLIP
 set nav_extra_arming_safety = ON
 
-# --- NAVIGATION: POSHOLD, RTH & GEOFENCE ---
+# --- NAVIGATION: POSHOLD, RTH & GEOZONE ---
 set nav_rth_altitude = 3000
 set nav_rth_alt_mode = AT_LEAST
 set nav_rth_allow_landing = ALWAYS
@@ -67,12 +76,11 @@ set nav_rth_abort_threshold = 50000
 set nav_mc_hover_thr = 1190
 set nav_mc_althold_throttle = STICK
 set nav_max_auto_speed = 800
-set nav_max_auto_climb_rate = 300
+set nav_mc_auto_climb_rate = 300
 set safehome_max_distance = 20000
-# Geofence: 120 m (394 ft) AGL ceiling, 500 m radius (Part 107 / VLOS guardrail)
-set geofence_max_alt = 12000
-set geofence_max_dist = 50000
-set geofence_action = RTH
+# Geozone (INAV 9.1.0 replaced legacy geofence_*): configure field-local 120 m (394 ft) AGL / 500 m radius inclusive zone in INAV Configurator
+set geozone_safehome_zone_action = RTH
+set geozone_no_way_home_action = RTH
 
 # --- FAILSAFE (STAGE 2 = RTH) ---
 set failsafe_procedure = RTH
@@ -98,6 +106,7 @@ set vtx_low_power_disarm = ON
 set osd_video_system = NTSC
 
 # --- RATES & BENCH-TUNE REQUIRED PID STARTING POINT ---
+control_profile 1
 set roll_rate = 36
 set pitch_rate = 36
 set yaw_rate = 24
@@ -115,8 +124,8 @@ set mc_d_roll = 24
 set mc_p_yaw = 45
 set mc_i_yaw = 80
 
-# --- AUX MODES (STANDARD 4-SWITCH MAP) ---
-# AUX1: ARM | AUX2: ANGLE / POSHOLD / RTH | AUX3: BEEPER
+# --- AUX MODES (STANDARD 4-SWITCH MAP; VERIFIED INAV 9.1.0 PERMANENT BOX IDS) ---
+# AUX1: ARM (0) | AUX2: ANGLE (1) / NAV POSHOLD (11) / NAV RTH (10) | AUX3: BEEPER (13)
 aux 0 0 0 1700 2100
 aux 1 1 1 900 1300
 aux 2 11 1 1300 1700

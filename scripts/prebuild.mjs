@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, statSyn
 import { resolve } from "node:path";
 import { execFileSync, execSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import * as PIN from "./artifact-pin.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const issuesPath = resolve(root, "public/issues.json");
@@ -63,7 +64,7 @@ for (const rel of ["public/02-airframe/cad/m35e-frame.stl", "public/files/02-air
 
 // ---- Drift guard: byte-compare mirrored artifacts against Halinfl/bungah-m35e pinned at 77b1031 ----
 // Note: legal.md lives at the repo root upstream (08-legal/legal.md does not exist at 77b1031).
-const UPSTREAM_PIN = "77b1031";
+const UPSTREAM_PIN = PIN.UPSTREAM_PIN;
 const UPSTREAM_BASE = "https://raw.githubusercontent.com/Halinfl/bungah-m35e/" + UPSTREAM_PIN + "/";
 const MIRRORED = [
   ["BUILD-GUIDE.md", ["public/BUILD-GUIDE.md", "public/files/BUILD-GUIDE.md"]],
@@ -105,7 +106,7 @@ try {
 }
 if (!/^[0-9a-f]{7}$/.test(commit)) fail("unexpected short sha: " + commit);
 const built = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
-const info = { commit, built, date: built.slice(0, 10) };
+const info = { commit, built, date: built.slice(0, 10), artifact_commit: PIN.UPSTREAM_PIN };
 
 mkdirSync(resolve(root, "src/generated"), { recursive: true });
 writeFileSync(resolve(root, "src/generated/build-info.json"), JSON.stringify(info, null, 2) + "\n");

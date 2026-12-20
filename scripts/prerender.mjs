@@ -2,7 +2,7 @@
 //  - renders "/" into dist/index.html and "/build-files" into dist/build-files/index.html
 //    (plus dist/build-files.html) so curl gets the real page HTML for each route.
 //  - stamps <meta name="build" content="<short-sha>"> in <head> of every prerendered page.
-//  - writes dist/build.json {commit, built, stl_sha256, hex_sha256}.
+//  - writes dist/build.json {artifact_commit, artifact_tag, site_commit, built, stl_sha256, hex_sha256}.
 //  - writes dist/llms.txt with a build header block above the existing public/llms.txt.
 // Build id and hashes come from src/generated/build-info.json (written by prebuild) and public/manifest.json.
 import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync } from "node:fs";
@@ -45,7 +45,7 @@ try {
 
   writeFileSync(
     resolve(root, "dist/build.json"),
-    JSON.stringify({ commit: sha, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
+    JSON.stringify({ artifact_commit: info.artifact_commit, artifact_tag: manifest.version, site_commit: sha, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
   );
 
   const llmsSrc = readFileSync(resolve(root, "public/llms.txt"), "utf8");
@@ -59,6 +59,7 @@ try {
     "- Build guide: https://bungah.com/BUILD-GUIDE.md",
     "- Download STL: https://bungah.com/02-airframe/cad/m35e-frame.stl",
     "- Known issues: https://bungah.com/KNOWN-ISSUES.md",
+    "- Download hex: " + hex.download_url,
     "",
     "",
   ].join("\n");

@@ -15,7 +15,7 @@ export const GH_OPEN_ISSUES = GH_ISSUES.filter((i) => i.state.toUpperCase() === 
 export const shortHash = (h: string) => h.slice(0, 8) + "…" + h.slice(-4);
 export const commas = (n: number) => n.toLocaleString("en-US");
 
-export const FOOTER_BUILD_LINE = "build " + BUILD.commit + " · " + BUILD.date + " · sha256 " + shortHash(STL.sha256);
+export const FOOTER_BUILD_LINE = "build " + BUILD.artifact_commit + " · site " + BUILD.commit + " · " + BUILD.date + " · sha256 " + shortHash(STL.sha256);
 export const STL_FACTS_LINE =
   STL.filename + " · " + shortHash(STL.sha256) + " · " + commas(STL.triangles) + " tris · " + (STL.watertight ? "watertight" : "NOT watertight") + " · " + commas(STL.bytes) + " bytes";
 export const HEX_FACTS_LINE =

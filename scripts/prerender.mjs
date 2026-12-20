@@ -33,7 +33,7 @@ try {
     appHtml = appHtml.replace(/></g, ">\n<");
     let html = template.replace(/[ \t]*<meta name="build"[^>]*>\n?/g, "");
     if (!html.includes("</head>")) throw new Error("dist/index.html has no </head>");
-    html = html.replace("</head>", '  <meta name="build" content="' + sha + '" />\n  </head>');
+    html = html.replace("</head>", '  <meta name="build" content="' + info.artifact_commit + '" />\n  </head>');
     return html.replace(empty, '<div id="root">\n' + appHtml + "\n</div>");
   };
 
@@ -51,8 +51,7 @@ try {
   const llmsSrc = readFileSync(resolve(root, "public/llms.txt"), "utf8");
   const header = [
     "# Build",
-    "- build: build " + sha,
-    "- commit: " + sha,
+    "- artifact: " + info.artifact_commit + " (tag " + manifest.version + ") · site: " + sha,
     "- built: " + info.built,
     "- stl: " + stl.filename + " sha256 " + stl.sha256 + " (" + stl.bytes + " bytes, " + stl.triangles + " tris, " + (stl.watertight ? "watertight" : "NOT watertight") + ")",
     "- hex: " + hex.filename + " sha256 " + hex.sha256 + " (" + hex.firmware_version + ", source " + hex.source_commit_short + ")",

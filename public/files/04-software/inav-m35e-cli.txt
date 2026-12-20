@@ -1,0 +1,126 @@
+# ==============================================================================
+# LABEL: M35-E v0.1-prototype INAV CLI DIFF (target INAV 9.1.0, PROTOTYPE, NEVER FLOWN)
+# AIRFRAME: M35-E 3.5in FDM PAHT-CF/PET-CF (245-260 g expected AUW, unweighed prototype; w/ 4S 850mAh 95C LiHV)
+# FC/ESC:   JHEMCU GHF405 PRO Bluejay 40A 3-6S AIO (STM32F405, 5 UARTs, Baro)
+# TARGET:   INAV target JHEF405PRO (unofficial target; no JHEF405PRO .hex is shipped in INAV releases)
+#           -> build JHEF405PRO from INAV 9.1.0 source, or verify a community build; see BUILD-GUIDE.md Section 3
+# RX:       RadioMaster RP1 V2 ExpressLRS 2.4GHz (CRSF on UART2)
+# GNSS:     HGLRC M100-5883 / Sub M10Q-5883 (UBLOX on UART1 + QMC5883L on I2C1)
+# VIDEO:    Caddx Ant 4:3 + HGLRC Zeus Nano 350mW / Sub TBS Pro32 Nano (SmartAudio UART3)
+# RID:      Dronetag BS (Standalone FAA DOC RID000000257; 5V tap only, no FC UART)
+# NOTE:     PID values below are BENCH-TUNE REQUIRED starting points. Do not ship
+#           without completing 07-manufacturing/assembly.md Bench & Flight Cards.
+# ==============================================================================
+
+defaults nosave
+
+# --- BOARD & MIXER ---
+mixer QUADX
+mmix reset
+set motor_pwm_protocol = DSHOT300
+set dshot_bidir = ON
+# T-Motor Pacer 1604 3800KV is 12N14P (14 magnet poles); INAV default is 14
+set motor_poles = 14
+set rpm_gyro_filter_enabled = ON
+
+# --- MANDATORY 80% OUTPUT CAP: throttle_scale is a valid INAV setting (0-1, default 1.0; verified in INAV 9.1.0 settings.yaml) ---
+# --- 0.80 caps peak 4-motor draw near the corpus 80% point (~44.26 A incl. avionics) vs the 80.75 A pack rating ---
+set throttle_scale = 0.80
+
+# --- SERIAL PORTS (VERIFY AGAINST JHEMCU GHF405 PRO SILKSCREEN AT BENCH) ---
+# UART1: GNSS (UBLOX 115200)
+serial 0 2 115200 115200 0 115200
+# UART2: ExpressLRS CRSF RX
+serial 1 64 115200 115200 0 115200
+# UART3: Analog VTX SmartAudio 2.1
+serial 2 2048 115200 115200 0 115200
+
+# --- FEATURES ---
+feature GPS
+feature TELEMETRY
+feature OSD
+feature CURRENT_METER
+feature VBAT
+feature BLACKBOX
+
+# --- RECEIVER (ELRS CRSF) ---
+set receiver_type = SERIAL
+set serialrx_provider = CRSF
+set rssi_source = AUTO
+
+# --- GNSS & COMPASS (GPS-ONLY POSHOLD; NO OPTICAL FLOW) ---
+set gps_provider = UBLOX7
+set gps_sbas_mode = AUTO
+set gps_auto_config = ON
+set gps_min_sats = 8
+set mag_hardware = QMC5883
+set align_mag = CW270FLIP
+set nav_extra_arming_safety = ON
+
+# --- NAVIGATION: POSHOLD, RTH & GEOFENCE ---
+set nav_rth_altitude = 3000
+set nav_rth_alt_mode = AT_LEAST
+set nav_rth_allow_landing = ALWAYS
+set nav_rth_climb_first = ON
+set nav_rth_abort_threshold = 50000
+# Starting hint for M35-E thrust-to-weight; VERIFY final hover throttle in bench/hover test
+set nav_mc_hover_thr = 1190
+set nav_mc_althold_throttle = STICK
+set nav_max_auto_speed = 800
+set nav_max_auto_climb_rate = 300
+set safehome_max_distance = 20000
+# Geofence: 120 m (394 ft) AGL ceiling, 500 m radius (Part 107 / VLOS guardrail)
+set geofence_max_alt = 12000
+set geofence_max_dist = 50000
+set geofence_action = RTH
+
+# --- FAILSAFE (STAGE 2 = RTH) ---
+set failsafe_procedure = RTH
+set failsafe_delay = 5
+set failsafe_off_delay = 200
+set failsafe_min_distance = 1500
+set failsafe_min_distance_procedure = DROP
+
+# --- BATTERY (4S 850mAh LiHV 15.2V NOMINAL; 4.35V/CELL FULL) ---
+set vbat_max_cell_voltage = 435
+set vbat_min_cell_voltage = 330
+set vbat_warning_cell_voltage = 355
+set battery_capacity = 850
+set battery_capacity_warning = 255
+set battery_capacity_critical = 170
+set battery_capacity_unit = MAH
+
+# --- ANALOG VTX (DEFAULT 100 mW CRUISE = 1.40 W ON ZEUS NANO; PIT ON DISARM) ---
+set vtx_band = 5
+set vtx_channel = 1
+set vtx_power = 2
+set vtx_low_power_disarm = ON
+set osd_video_system = NTSC
+
+# --- RATES & BENCH-TUNE REQUIRED PID STARTING POINT ---
+set roll_rate = 36
+set pitch_rate = 36
+set yaw_rate = 24
+set rc_expo = 35
+set rc_yaw_expo = 20
+set thr_mid = 30
+set thr_expo = 35
+# BENCH-TUNE REQUIRED: verify gyro RMS <= 1.8 deg/s on blackbox before sign-off
+set mc_p_pitch = 42
+set mc_i_pitch = 65
+set mc_d_pitch = 26
+set mc_p_roll = 40
+set mc_i_roll = 60
+set mc_d_roll = 24
+set mc_p_yaw = 45
+set mc_i_yaw = 80
+
+# --- AUX MODES (STANDARD 4-SWITCH MAP) ---
+# AUX1: ARM | AUX2: ANGLE / POSHOLD / RTH | AUX3: BEEPER
+aux 0 0 0 1700 2100
+aux 1 1 1 900 1300
+aux 2 11 1 1300 1700
+aux 3 10 1 1700 2100
+aux 4 13 2 1700 2100
+
+save

@@ -1,0 +1,53 @@
+{
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/issues.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/overview",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/files",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/specs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/testers",
+      "destination": "/index.html"
+    }
+  ]
+}

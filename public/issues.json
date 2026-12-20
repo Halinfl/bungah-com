@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "project": "Bungah M35-E",
+  "release": "v0.1-prototype",
+  "commit": "dd967ccbe65d51e9113a1c18dee0b10f3e4db977",
+  "measured": false,
+  "flown": false,
+  "github_repo": "https://github.com/Halinfl/bungah-m35e",
+  "github_issues_url": "https://github.com/Halinfl/bungah-m35e/issues",
+  "github_issues_api": "https://api.github.com/repos/Halinfl/bungah-m35e/issues",
+  "known_issues_md": "https://bungah.com/files/KNOWN-ISSUES.md",
+  "known_issues_open": 7,
+  "tracked_issue_files": 4,
+  "severity_note": "Severity is derived from the source files: 'high' = blocks Lot-1 production or is a flight-safety risk; 'medium' = expected performance limitation or unverified assumption; 'low' = non-blocking for v0.1-prototype.",
+  "issues": [
+    {
+      "id": "001",
+      "kind": "tracked_issue",
+      "title": "AIO mass unverified — 6.50 g spread across 7.10 / 8.50 / 13.60",
+      "labels": [
+        "measured-mass"
+      ],
+      "severity": "high",
+      "status": "open",
+      "blocking": "Lot-1 production",
+      "affected_component": "WB-06 — JHEMCU GHF405 PRO Bluejay 40A 3-6S AIO",
+      "affected_files": [
+        "03-power/bom.csv",
+        "BUILD-REPORT.md"
+      ],
+      "summary": "Published specifications across vendors show a 6.50 g three-way spread (7.10 g / 8.50 g / 13.60 g). The v0.1-prototype BOM carries an unverified ESTIMATE working median of 8.50 g (measured=NO). If the real board weighs 13.60 g, dry mass increases by +5.10 g immediately.",
+      "close_criterion": "Collect at least 2 independent 0.01 g scale readings of bare JHEMCU GHF405 PRO 40A AIO boards from private tester BUILD-REPORT.md submissions (with scale photo), update 03-power/bom.csv (measured=YES), and re-check the 233.00 g QC gate and 249.00 g FAA ceiling.",
+      "related_known_issues": [
+        "KI-1",
+        "KI-6"
+      ],
+      "source_url": "https://bungah.com/files/issues/001-aio-mass.md",
+      "fix_commit": null,
+      "github_issue_url": "https://github.com/Halinfl/bungah-m35e/issues/1"
+    },
+    {
+      "id": "002",
+      "kind": "tracked_issue",
+      "title": "Battery Mass Unverified (Tattu R-Line 4S 850mAh 95C LiHV)",
+      "labels": [
+        "measured-mass"
+      ],
+      "severity": "high",
+      "status": "open",
+      "blocking": "Lot-1 production",
+      "affected_component": "WB-14 — Tattu R-Line 850mAh 4S 15.2V 95C LiHV Long Pack XT30",
+      "affected_files": [
+        "03-power/bom.csv",
+        "BUILD-REPORT.md"
+      ],
+      "summary": "The BOM carries 79.00 g (SOURCED datasheet upper band of 74 g ± 5 g, measured=NO). No physical pack has been weighed on a 0.01 g scale. Real pack mass including XT30 and balance lead frequently exceeds datasheet figures.",
+      "close_criterion": "Weigh at least 2 packs on a 0.01 g scale and log exact part number + mass in BUILD-REPORT.md. If measured pack mass exceeds 86.0 g, evaluate reverting to a 4S 750 mAh pack and re-checking the 249.00 g FAA ceiling. Close only when 03-power/bom.csv records measured=YES with logged scale readings and photos.",
+      "related_known_issues": [
+        "KI-1"
+      ],
+      "source_url": "https://bungah.com/files/issues/002-battery-mass.md",
+      "fix_commit": null,
+      "github_issue_url": "https://github.com/Halinfl/bungah-m35e/issues/2"
+    },
+    {
+      "id": "003",
+      "kind": "tracked_issue",
+      "title": "Printed Frame Stiffness & Vibration Unproven at 38.00 g",
+      "labels": [
+        "stiffness-fail",
+        "jello"
+      ],
+      "severity": "high",
+      "status": "open",
+      "blocking": "Lot-1 production",
+      "affected_component": "WB-01 — FDM PAHT-CF/PET-CF 3.5in Airframe (38.00 g CAD planning)",
+      "affected_files": [
+        "02-airframe/cad/frame.scad"
+      ],
+      "summary": "The 38.00 g FDM PAHT-CF/PET-CF airframe has never been physically printed, weighed, modal-tested, or flown. Bending/torsional stiffness of the 4.5 x 8.5 mm hollow box-beam arms under 1604 3800KV loads is unproven, and visible camera jello / hover oscillation is expected on v0.1-prototype.",
+      "close_criterion": "Collect at least 2 tester builds with measured frame mass (0.01 g scale), 3 completed flights on the frozen v0.1-prototype hash without arm cracks/delamination, first-hover video verifying acceptable vibration/jello, and blackbox gyro logs confirming no unfilterable frame resonance.",
+      "related_known_issues": [
+        "KI-2",
+        "KI-3"
+      ],
+      "source_url": "https://bungah.com/files/issues/003-frame-stiffness.md",
+      "fix_commit": null,
+      "github_issue_url": "https://github.com/Halinfl/bungah-m35e/issues/3"
+    },
+    {
+      "id": "004",
+      "kind": "tracked_issue",
+      "title": "Formal Legal Counsel Sign-Off on MAVLink c_library_v2 (GPL-COMPATIBLE)",
+      "labels": [
+        "legal"
+      ],
+      "severity": "low",
+      "status": "open",
+      "blocking": "none for v0.1-prototype INAV stack (MAVLink unused); blocking before any future firmware links c_library_v2",
+      "affected_component": "MAVLink c_library_v2",
+      "affected_files": [
+        "10-review/oss-inventory.csv (referenced; not published in the v0.1 file set)"
+      ],
+      "summary": "In the closing pass, MAVLink c_library_v2 was classified GPL-COMPATIBLE based on the upstream generator repository (mavlink/mavlink/COPYING (L)GPL v.3 exception for generated output). However, https://github.com/mavlink/c_library_v2 still has no root LICENSE.md file (HTTP 404 on master and main).",
+      "close_criterion": "Obtain written OSS counsel confirmation that mavlink/c_library_v2 is legally usable under GPL-COMPATIBLE terms before any future firmware variant (e.g., ArduPilot or MAVLink companion link) compiles or links c_library_v2. Not required for v0.1-prototype INAV (which uses MSP/CRSF and zero MAVLink code).",
+      "related_known_issues": [],
+      "source_url": "https://bungah.com/files/issues/004-counsel-on-mavlink.md",
+      "fix_commit": null,
+      "github_issue_url": "https://github.com/Halinfl/bungah-m35e/issues/4"
+    },
+    {
+      "id": "KI-1",
+      "kind": "known_issue",
+      "known_issue_number": 1,
+      "title": "Unmeasured mass (0 parts weighed)",
+      "severity": "high",
+      "status": "open",
+      "affected_files": [
+        "03-power/bom.csv",
+        "legal.md",
+        "issues/001-aio-mass.md",
+        "issues/002-battery-mass.md"
+      ],
+      "summary": "Every mass in 03-power/bom.csv is tagged CAD, ESTIMATE, or SOURCED (measured=NO). Although the unweighed closing-pass planning rollup is 224.36 g, real first-article builds are expected to land at 245–260 g due to print-density variance, solder/wire tolerances, battery spread, and AIO spread. Any build >= 250.00 g triggers mandatory FAA registration and Remote ID (legal.md). Tracked in issues/001-aio-mass.md and issues/002-battery-mass.md.",
+      "tracked_in": [
+        "001",
+        "002"
+      ],
+      "source_url": "https://bungah.com/files/KNOWN-ISSUES.md",
+      "fix_commit": null
+    },
+    {
+      "id": "KI-2",
+      "kind": "known_issue",
+      "known_issue_number": 2,
+      "title": "Frame stiffness unproven at 38.00 g",
+      "severity": "high",
+      "status": "open",
+      "affected_files": [
+        "02-airframe/cad/frame.scad",
+        "issues/003-frame-stiffness.md"
+      ],
+      "summary": "The 38.00 g (CAD) PAHT-CF/PET-CF FDM frame has never been printed, weighed, or modal-tested. Arm torsional and bending stiffness (4.5 x 8.5 mm box beam) is unverified under real 1604 3800KV dynamic loads. Tracked in issues/003-frame-stiffness.md.",
+      "tracked_in": [
+        "003"
+      ],
+      "source_url": "https://bungah.com/files/KNOWN-ISSUES.md",
+      "fix_commit": null
+    },
+    {
+      "id": "KI-3",
+      "kind": "known_issue",
+      "known_issue_number": 3,
+      "title": "Jello / printed-frame vibration expected",
+      "severity": "medium",
+      "status": "open",
+      "affected_files": [
+        "02-airframe/cad/frame.scad",
+        "04-software/inav-m35e-cli.txt"
+      ],
+      "summary": "FDM carbon-filled polymer arms have lower specific modulus and higher layer-bond damping variance than milled 3K carbon fiber plates. Visible camera jello and elevated hover gyro noise are expected on v0.1-prototype until frame stiffness, print orientation, and RPM-filter/PID tuning are verified on real hardware.",
+      "tracked_in": [
+        "003"
+      ],
+      "source_url": "https://bungah.com/files/KNOWN-ISSUES.md",
+      "fix_commit": null
+    },
+    {
+      "id": "KI-4",
+      "kind": "known_issue",
+      "known_issue_number": 4,
+      "title": "GPS-only position hold drift (1.5–2.5 m)",
+      "severity": "medium",
+      "status": "open",
+      "affected_files": [],
+      "summary": "Optical flow (MTF-01) was removed to stay inside mass and power budgets. Position hold relies solely on the M10Q-5883 GNSS + compass module: expect 1.5–2.5 m outdoor horizontal drift, slow satellite lock (<= 90 s), and zero indoor position hold.",
+      "tracked_in": [],
+      "source_url": "https://bungah.com/files/KNOWN-ISSUES.md",
+      "fix_commit": null
+    },
+    {
+      "id": "KI-5",
+      "kind": "known_issue",
+      "known_issue_number": 5,
+      "title": "Single analog 5.8 GHz linear antenna",
+      "severity": "medium",
+      "status": "open",
+      "affected_files": [],
+      "summary": "The video downlink uses a single RDQ 5.8GHz U.FL Dipole (linear polarization) on a TBS Unify Pro32 Nano 5G8 V1.1 bare board (100 mW). Expect multipath breakup near trees/buildings, polarization nulls during banked turns, and lower range/clarity than circularly polarized or digital HD links.",
+      "tracked_in": [],
+      "source_url": "https://bungah.com/files/KNOWN-ISSUES.md",
+      "fix_commit": null
+    },
+    {
+      "id": "KI-6",
+      "kind": "known_issue",
+      "known_issue_number": 6,
+      "title": "AIO mass unverified (6.50 g three-way spread)",
+      "severity": "high",
+      "status": "open",
+      "affected_files": [
+        "03-power/bom.csv",
+        "issues/001-aio-mass.md"
+      ],
+      "summary": "The JHEMCU GHF405 PRO 40A AIO (WB-06) carries an ESTIMATE working median of 8.50 g across three conflicting published figures (7.10 g / 8.50 g / 13.60 g). If the real board weighs 13.60 g, dry mass jumps +5.10 g immediately. Tracked in issues/001-aio-mass.md.",
+      "tracked_in": [
+        "001"
+      ],
+      "source_url": "https://bungah.com/files/KNOWN-ISSUES.md",
+      "fix_commit": null
+    },
+    {
+      "id": "KI-7",
+      "kind": "known_issue",
+      "known_issue_number": 7,
+      "title": "Never flown (PIDs untuned)",
+      "severity": "high",
+      "status": "open",
+      "affected_files": [
+        "04-software/inav-m35e-cli.txt",
+        "safety.md"
+      ],
+      "summary": "Zero flight hours exist on v0.1-prototype. The INAV CLI diff (04-software/inav-m35e-cli.txt) contains baseline BENCH-TUNE REQUIRED PIDs and filters. Hover oscillation, hot motors, or unexpected flight behavior can occur on first lift-off; strict compliance with safety.md and T5 Stop Rules is mandatory.",
+      "tracked_in": [],
+      "source_url": "https://bungah.com/files/KNOWN-ISSUES.md",
+      "fix_commit": null
+    }
+  ],
+  "closure_rule": "This fails if any of the 7 issues above is hidden from testers or marked closed without measured scale readings, modal/flight data, and logged video evidence."
+}

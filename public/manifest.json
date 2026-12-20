@@ -1,0 +1,227 @@
+{
+  "name": "Bungah M35-E",
+  "version": "v0.1-prototype",
+  "description": "Open-source 3.5-inch FDM-printed INAV quadrotor prototype.",
+  "status_banner": "PROTOTYPE. Zero parts weighed. Expect 245-260 g and 4-5 min. PIDs untuned. Printed-frame vibration unresolved.",
+  "honesty": {
+    "status": "prototype",
+    "measured": false,
+    "measured_components": "0/5",
+    "flown": false,
+    "pids_tuned": false,
+    "practical_endurance_min": [
+      4,
+      5
+    ],
+    "planning_dry_g": 145.36,
+    "planning_auw_g": 224.36,
+    "expected_auw_g": [
+      245,
+      260
+    ],
+    "faa_threshold_g": 250,
+    "for_public_sale": false
+  },
+  "indicative_pricing": {
+    "kit_usd": 658,
+    "assembled_usd": 868,
+    "final": false,
+    "for_public_sale": false,
+    "status": "INDICATIVE — NOT FOR PUBLIC SALE"
+  },
+  "licenses": {
+    "04-software/*": "GPL-3.0",
+    "02-airframe/cad/frame.scad": "CERN-OHL-S-2.0",
+    "02-airframe/cad/m35e-frame.stl": "CERN-OHL-S-2.0",
+    "documentation": "CC-BY-SA-4.0"
+  },
+  "known_issues_open": 7,
+  "frame_stl": {
+    "path": "/files/02-airframe/cad/m35e-frame.stl",
+    "source": "02-airframe/cad/frame.scad (M35-E)",
+    "triangles": 5956,
+    "watertight": true,
+    "bounding_box_mm": [
+      125.25,
+      125.25,
+      22
+    ],
+    "diagonal_wheelbase_mm": 156,
+    "label": "CAD RENDER — UNBUILT PROTOTYPE · ZERO PARTS WEIGHED",
+    "printed": false,
+    "weighed": false,
+    "sha256": "9792596ac578013f600ac73a752c8cfe0a6124c492caa27408ef0d1da396e4d6"
+  },
+  "roadmap": {
+    "file": "/files/ROADMAP.md",
+    "status": "PLANNING / TARGETS ONLY",
+    "post_v0_1_figures": "TARGETS / UNVERIFIED",
+    "stages": [
+      {
+        "stage": "v0.1-prototype",
+        "state": "current",
+        "practical_endurance_min": [
+          4,
+          5
+        ],
+        "expected_auw_g": [
+          245,
+          260
+        ]
+      },
+      {
+        "stage": "v0.2",
+        "state": "target",
+        "target_endurance_min": [
+          12,
+          18
+        ],
+        "target_auw": "< 249 g",
+        "label": "TARGETS / UNVERIFIED"
+      },
+      {
+        "stage": "v0.3",
+        "state": "target",
+        "target_endurance_min": [
+          18,
+          25
+        ],
+        "target_auw": "< 249 g",
+        "label": "TARGETS / UNVERIFIED"
+      },
+      {
+        "stage": "v1.0",
+        "state": "target",
+        "target_endurance_min": [
+          25,
+          35
+        ],
+        "target_auw": "< 249 g",
+        "nre_rom_usd": "$250k-$1M+ (UNVERIFIED)",
+        "label": "TARGETS / UNVERIFIED"
+      }
+    ]
+  },
+  "legal": {
+    "faa_threshold_g": 250,
+    "recreational_rule": "14 CFR 44809",
+    "part_107": true,
+    "trust_required_recreational": true,
+    "remote_id_module": "Dronetag BS",
+    "remote_id_doc": "RID000000257",
+    "warranty": false,
+    "airworthiness_claim": false
+  },
+  "testers": {
+    "cohort_size": [
+      4,
+      6
+    ],
+    "t3_spares_parts_usd": 18.99,
+    "t3_spares_shipped_usd": 30.99,
+    "support_window": "24h weekdays (Monday-Friday EST)"
+  },
+  "files": [
+    {
+      "path": "/files/README.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/02-airframe/cad/frame.scad",
+      "license": "CERN-OHL-S-2.0"
+    },
+    {
+      "path": "/files/02-airframe/cad/m35e-frame.stl",
+      "license": "CERN-OHL-S-2.0"
+    },
+    {
+      "path": "/files/03-power/bom.csv",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/04-software/inav-m35e-cli.txt",
+      "license": "GPL-3.0"
+    },
+    {
+      "path": "/files/BUILD-GUIDE.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/BUILD-REPORT.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/KNOWN-ISSUES.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/ROADMAP.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/safety.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/legal.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/CHANGELOG.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/issues/001-aio-mass.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/issues/002-battery-mass.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/issues/003-frame-stiffness.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/issues/004-counsel-on-mavlink.md",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/LICENSE-GPL-3.0.txt",
+      "license": "GPL-3.0"
+    },
+    {
+      "path": "/files/LICENSE-CERN-OHL-S-2.0.txt",
+      "license": "CERN-OHL-S-2.0"
+    },
+    {
+      "path": "/files/LICENSE-CC-BY-SA-4.0.txt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "path": "/files/bungah-m35e-v0.1-prototype.zip",
+      "license": "mixed"
+    }
+  ],
+  "cad_renders": [
+    "/renders/m35e-cad-3view.png"
+  ],
+  "endpoints": {
+    "llms_txt": "/llms.txt",
+    "manifest_json": "/manifest.json",
+    "issues_json": "/issues.json"
+  },
+  "agent_feeds": {
+    "issues_json": {
+      "url": "https://bungah.com/issues.json",
+      "description": "Structured bug/fix status feed for AI agents (read-only): 7 open known issues + 4 tracked issue files, each with id, severity, status, affected files, summary, source URL, and fix_commit.",
+      "access": "GET, no auth",
+      "github_issues_api": "https://api.github.com/repos/Halinfl/bungah-m35e/issues",
+      "github_repo": "https://github.com/Halinfl/bungah-m35e",
+      "github_issues_url": "https://github.com/Halinfl/bungah-m35e/issues"
+    }
+  },
+  "github_repo": "https://github.com/Halinfl/bungah-m35e",
+  "github_issues_url": "https://github.com/Halinfl/bungah-m35e/issues",
+  "github_issues_api": "https://api.github.com/repos/Halinfl/bungah-m35e/issues"
+}

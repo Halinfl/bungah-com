@@ -1,0 +1,91 @@
+# Bungah M35-E
+
+> Open-source 3.5-inch FDM-printed INAV quadrotor. v0.1-prototype, public prototype release (v0.1).
+> Status line (verbatim): PROTOTYPE. Zero parts weighed. Expect 245-260 g and 4-5 min. PIDs untuned. Printed-frame vibration unresolved.
+
+## Honesty flags
+- status: prototype
+- measured: false   # 0/5 mandatory components weighed
+- flown: false
+- pids_tuned: false
+- practical_endurance_min: [4, 5]
+- planning_dry_g: 145.36
+- planning_auw_g: 224.36   # unweighed planning rollup
+- expected_auw_g: [245, 260]
+- faa_threshold_g: 250
+- for_public_sale: false
+- indicative_pricing: true
+
+## Licenses
+- firmware_and_config: GPL-3.0 -> /files/LICENSE-GPL-3.0.txt
+- hardware_cad: CERN-OHL-S-2.0 -> /files/LICENSE-CERN-OHL-S-2.0.txt
+- documentation: CC-BY-SA-4.0 -> /files/LICENSE-CC-BY-SA-4.0.txt
+
+## Files
+- [README] /files/README.md
+- [Frame CAD] /files/02-airframe/cad/frame.scad
+- [Frame STL, M35-E export from corrected frame.scad: 5,956 triangles, watertight, 125.25 x 125.25 x 22.00 mm; CAD RENDER — UNBUILT PROTOTYPE · ZERO PARTS WEIGHED] /files/02-airframe/cad/m35e-frame.stl
+- [INAV CLI diff] /files/04-software/inav-m35e-cli.txt
+- [Bill of materials] /files/03-power/bom.csv
+- [Build guide] /files/BUILD-GUIDE.md
+- [Build report template] /files/BUILD-REPORT.md
+- [Known issues (7)] /files/KNOWN-ISSUES.md
+- [Safety] /files/safety.md
+- [Legal] /files/legal.md
+- [Changelog] /files/CHANGELOG.md
+- [Engineering roadmap, 4 stages] /files/ROADMAP.md
+- [Issue 001 AIO mass] /files/issues/001-aio-mass.md
+- [Issue 002 battery mass] /files/issues/002-battery-mass.md
+- [Issue 003 frame stiffness] /files/issues/003-frame-stiffness.md
+- [Issue 004 counsel on MAVLink] /files/issues/004-counsel-on-mavlink.md
+- [GPL-3.0] /files/LICENSE-GPL-3.0.txt
+- [CERN-OHL-S-2.0] /files/LICENSE-CERN-OHL-S-2.0.txt
+- [CC-BY-SA-4.0] /files/LICENSE-CC-BY-SA-4.0.txt
+- [Complete v0.1-prototype zip] /files/bungah-m35e-v0.1-prototype.zip
+
+## STL geometry
+- path: /files/02-airframe/cad/m35e-frame.stl
+- sha256: 9792596ac578013f600ac73a752c8cfe0a6124c492caa27408ef0d1da396e4d6
+- source: 02-airframe/cad/frame.scad (M35-E)
+- triangles: 5956
+- watertight: true
+- bounding_box_mm: [125.25, 125.25, 22.00]
+- diagonal_wheelbase_mm: 156.00
+- printed: false
+- weighed: false
+- label: CAD RENDER — UNBUILT PROTOTYPE · ZERO PARTS WEIGHED
+
+## Roadmap
+- roadmap_status: PLANNING / TARGETS ONLY
+- post_v0.1_figures: TARGETS / UNVERIFIED   # not promised specs or ship dates
+- v0.1-prototype: 4-5 min practical, 245-260 g expected (current)
+- v0.2: target 12-18 min, < 249 g   # TARGETS / UNVERIFIED
+- v0.3: target 18-25 min, < 249 g   # TARGETS / UNVERIFIED
+- v1.0: target 25-35 min, < 249 g   # TARGETS / UNVERIFIED; NRE $250k-$1M+ ROM, UNVERIFIED
+
+## Pricing
+- indicative_pricing: { kit_usd: 658, assembled_usd: 868, status: "INDICATIVE — NOT FOR PUBLIC SALE" }
+
+## Legal
+- faa_threshold_g: 250
+- recreational_under_250g: 14 CFR 44809; FAA registration not required; TRUST required
+- recreational_250g_or_over: FAA registration + Remote ID (broadcast module or FRIA); TRUST required
+- any_flight_for_compensation: Part 107 at any weight
+- remote_id_module: Dronetag BS, DOC RID000000257
+- warranty: none
+- airworthiness: none
+
+## Testers
+- private cohort of 4-6 experienced builders
+- apply by email invitation on the original invite thread
+- T1: all five builder criteria required
+- T2: verbatim acceptance terms; reply 'accepted' before files are sent
+- T3: spares pack $18.99 parts / $30.99 shipped, paid by the test budget
+- T7: 24h weekday support (Monday-Friday EST)
+
+## Bug / fix status for AI agents
+- [issues.json — structured bug/fix status feed (read-only, GET, no auth)] https://bungah.com/issues.json
+- Covers the 7 open known issues in KNOWN-ISSUES.md and tracked issues 001-004, with id, severity, status, affected_files, summary, source_url, and fix_commit.
+- [GitHub repository — open-source Bungah M35-E] https://github.com/Halinfl/bungah-m35e
+- [GitHub Issues — report bugs and track fixes] https://github.com/Halinfl/bungah-m35e/issues
+- [GitHub Issues API — list and query issues; open issues or pull requests with GitHub auth] https://api.github.com/repos/Halinfl/bungah-m35e/issues

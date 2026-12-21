@@ -209,3 +209,13 @@ a:focus-visible {
     order: -1;
   }
 }
+
+/* Dark Studio Hero (opaque 1280x720): feather the studio edges into the hero backdrop */
+.lr-hero-img {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 9%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 9%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+}

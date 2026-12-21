@@ -294,8 +294,8 @@
     "renders": [
       {
         "path": "/renders/lr-hero.png",
-        "sha256": "cd01f82f116a7cd3ce9bb1baf02dfc355f1854c537dca688a702b6b2eb8195e7",
-        "bytes": 179449
+        "sha256": "35d560c660be755da81493c16b795bc6d5b8a4dddc40e4602f3d33f05c07d1dc",
+        "bytes": 513612
       },
       {
         "path": "/renders/lr-side-ortho.png",

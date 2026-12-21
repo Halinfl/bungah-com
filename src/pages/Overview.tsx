@@ -212,19 +212,20 @@ export default function Overview() {
               </p>
             </div>
             <figure className="lr-hero-figure" style={{ margin: 0, position: "relative" }}>
-              <div aria-hidden style={{ position: "absolute", inset: "-8% -4%", background: "radial-gradient(closest-side, rgba(232,163,61,0.10), rgba(232,163,61,0) 70%), radial-gradient(closest-side, rgba(255,255,255,0.07), rgba(255,255,255,0) 75%)", pointerEvents: "none" }} />
-              {/* Crop the transparent padding of the 2000x1400 render (content spans y 506-921) so the airframe reads large. */}
-              <div style={{ position: "relative", width: "100%", aspectRatio: "2000 / 480", overflow: "hidden" }}>
+              {/* Dark Studio Hero: opaque 1280x720 16:9 render. Show the full frame (no crop) and feather the
+                  studio edges with a mask so the image background blends into the hero backdrop. */}
+              <div className="lr-hero-frame" style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}>
                 <img
+                  className="lr-hero-img"
                   src="/renders/lr-hero.png"
-                  alt="CAD render of the unbuilt M35-LR 5-inch cell-spine quadrotor, three-quarter front view, showing the exposed 3x18650 cell spine, amber collars and 5-inch props"
-                  width={2000}
-                  height={1400}
-                  style={{ position: "absolute", left: 0, top: "-98.96%", width: "100%", height: "auto", display: "block" }}
+                  alt="Concept render, unbuilt: M35-LR 5-inch cell-spine quadrotor in a dark studio, three-quarter front view, showing the exposed 3x18650 cell spine, amber collars and 5-inch props"
+                  width={1280}
+                  height={720}
+                  style={{ display: "block", width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }}
                 />
               </div>
               <figcaption style={{ marginTop: 10, textAlign: "right" }}>
-                <Mono color="#C9CDD6" spacing="0.08em">M35-LR · CAD CONCEPT · UNBUILT · ZERO PARTS WEIGHED</Mono>
+                <Mono color="#C9CDD6" spacing="0.08em">M35-LR · CONCEPT RENDER · UNBUILT</Mono>
               </figcaption>
             </figure>
           </div>
@@ -265,8 +266,8 @@ export default function Overview() {
                 <Mono color="#E8A33D">M35-LR · 5.0-INCH CELL-SPINE</Mono>
                 <Mono color="#E8A33D">CAD CONCEPT · UNBUILT · ZERO PARTS WEIGHED</Mono>
               </div>
-              <div style={{ height: 150, margin: "14px 0 6px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <img src="/renders/lr-hero.png" alt="CAD render of the unbuilt M35-LR 5-inch cell-spine quadrotor, three-quarter front view, with exposed 3x18650 cells and amber collars" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block" }} />
+              <div className="lr-lineup-thumb" style={{ margin: "14px 0 6px", aspectRatio: "16 / 9", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <img className="lr-hero-img" src="/renders/lr-hero.png" alt="Concept render, unbuilt: M35-LR 5-inch cell-spine quadrotor in a dark studio, three-quarter front view, with exposed 3x18650 cells and amber collars" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block" }} />
               </div>
               <h3 style={{ fontFamily: DISPLAY, fontSize: 26, margin: "10px 0 8px", color: C.white }}>236 g AUW target (CAD estimate) · 24–28 min outdoor (est) · 33 min calm-air cruise target (unbuilt)</h3>
               <p style={{ margin: "0 0 6px", color: "#B8BDC9", fontSize: 15, lineHeight: 1.6 }}>3×18650, cell spine: visible cylinders, 39.4 mm waist, amber collars, inverted 25.5 AIO, nothing on top.</p>

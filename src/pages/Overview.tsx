@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { HERO_STL_LINE, STL } from "../data/artifacts";
-import { BINARY, C, DISPLAY, GITHUB_ISSUES, GITHUB_REPO, MONO, RENDER_LABEL, ROADMAP, SCENARIOS, SPARES } from "../data/site";
+import { BINARY, C, DISPLAY, GITHUB_ISSUES, GITHUB_REPO, MONO, RENDER_LABEL, SCENARIOS, SPARES } from "../data/site";
 import { Brackets, Btn, H2, Lead, Mono, Pill, Render, Serif, wrap } from "../components/ui";
 
 export default function Overview() {
@@ -186,7 +186,7 @@ export default function Overview() {
               <ul className="lr-hero-facts" style={{ listStyle: "none", padding: 0, margin: "0 0 14px", display: "flex", flexDirection: "column", gap: 6 }}>
               {[
                 ["236 g", "AUW TARGET · CAD ESTIMATE"],
-                ["33 min", "CALM-AIR CRUISE TARGET · UNBUILT"],
+                ["24–28 min", "OUTDOOR EST. · 33 min CALM-AIR CRUISE (UNBUILT)"],
                 ["$749", "TARGET BUILD · INDICATIVE, NOT FOR PUBLIC SALE"],
               ].map(([v, k]) => (
                 <li key={k} style={{ display: "flex", alignItems: "baseline", gap: 12, border: "1px solid #272930", borderRadius: 10, padding: "8px 14px", background: "rgba(20,21,25,0.7)" }}>
@@ -196,7 +196,7 @@ export default function Overview() {
               ))}
             </ul>
               <p style={{ fontSize: 13, lineHeight: 1.55, color: C.mutedDark, margin: "0 0 8px" }}>
-                33 min is an unbuilt calm-air cruise target, not a flown result. $749 is an indicative target build, not for public sale. Every M35-LR mass is a CAD estimate.
+                24–28 is the outdoor estimate at 236 g; 33 is the calm-air cruise ceiling. Neither is a flight result. $749 is an indicative target build, not for public sale. Every M35-LR mass is a CAD estimate.
               </p>
               <p style={{ fontSize: 13, lineHeight: 1.55, color: C.mutedDark, margin: "0 0 22px" }}>
                 The 236 g CAD estimate is under the 250 g FAA threshold. Under 250 g, recreational flight falls under 14 CFR 44809 (TRUST required); at or over 250 g, FAA registration and Remote ID apply. Any flight for pay is Part 107 at any weight.
@@ -239,6 +239,9 @@ export default function Overview() {
             <p style={{ margin: 0, color: "#B8BDC9", fontSize: 15, maxWidth: 720, lineHeight: 1.6 }}>
               The M35-E is the current 3.5-inch prototype. The M35-LR is a newer 5-inch cell-spine design that exists only as CAD: unbuilt, unflown, nothing weighed.
             </p>
+            <p style={{ margin: "6px 0 0", color: C.white, fontSize: 15, maxWidth: 720, lineHeight: 1.6, fontWeight: 600 }}>
+              M35-E is the build-it-yourself entry; M35-LR is the fleet target.
+            </p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 20 }}>
             <div style={{ border: "1px solid " + C.hairDark, borderRadius: 12, padding: 24, background: "#111216", display: "flex", flexDirection: "column" }}>
@@ -251,6 +254,8 @@ export default function Overview() {
               </div>
               <h3 style={{ fontFamily: DISPLAY, fontSize: 26, margin: "10px 0 8px", color: C.white }}>245–260 g · 4–5 min</h3>
               <p style={{ margin: "0 0 18px", color: C.mutedDark, fontSize: 15, lineHeight: 1.6 }}>Expected mass and practical endurance, range only; never flown. The original 3.5-inch FDM-printed INAV prototype stays live at /chassis/S as the baseline.</p>
+              {/* DECISION-PENDING-PARTNER: M35-E entry-kit pricing default (kit $549 · BNF $658), indicative, not for public sale, never final. */}
+              <p style={{ margin: "-8px 0 18px", color: C.white, fontSize: 14.5, lineHeight: 1.6 }}><strong>Entry kit: kit $549 · BNF $658</strong> <span style={{ color: C.mutedDark }}>· indicative, not for public sale</span></p>
               <div style={{ marginTop: "auto" }}>
                 <a href="/chassis/S" style={{ color: C.white, border: "1px solid rgba(255,255,255,0.22)", padding: "10px 16px", borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: "none", display: "inline-block" }}>Open chassis/S (M35-E)</a>
               </div>
@@ -263,9 +268,11 @@ export default function Overview() {
               <div style={{ height: 150, margin: "14px 0 6px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <img src="/renders/lr-hero.png" alt="CAD render of the unbuilt M35-LR 5-inch cell-spine quadrotor, three-quarter front view, with exposed 3x18650 cells and amber collars" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block" }} />
               </div>
-              <h3 style={{ fontFamily: DISPLAY, fontSize: 26, margin: "10px 0 8px", color: C.white }}>236 g AUW target (CAD estimate) · 33 min calm-air cruise target (unbuilt)</h3>
+              <h3 style={{ fontFamily: DISPLAY, fontSize: 26, margin: "10px 0 8px", color: C.white }}>236 g AUW target (CAD estimate) · 24–28 min outdoor (est) · 33 min calm-air cruise target (unbuilt)</h3>
               <p style={{ margin: "0 0 6px", color: "#B8BDC9", fontSize: 15, lineHeight: 1.6 }}>3×18650, cell spine: visible cylinders, 39.4 mm waist, amber collars, inverted 25.5 AIO, nothing on top.</p>
-              <p style={{ margin: "0 0 18px", color: C.mutedDark, fontSize: 13.5, lineHeight: 1.6 }}>Every M35-LR mass is a CAD estimate; the 236 g target is under the 250 g FAA threshold (14 CFR 44809 under 250 g; registration and Remote ID at or over 250 g; Part 107 for any flight for pay). The 33 min figure is an unbuilt calm-air cruise target, not a flight result. $749 target build · indicative, not for public sale.</p>
+              <p style={{ margin: "0 0 18px", color: C.mutedDark, fontSize: 13.5, lineHeight: 1.6 }}>Every M35-LR mass is a CAD estimate; the 236 g target is under the 250 g FAA threshold (14 CFR 44809 under 250 g; registration and Remote ID at or over 250 g; Part 107 for any flight for pay). 24–28 min is the outdoor estimate; the 33 min figure is an unbuilt calm-air cruise target, not a flight result. $749 target build (volume target) · indicative, not for public sale.</p>
+              <p style={{ margin: "-10px 0 6px", color: "#B8BDC9", fontFamily: MONO, fontSize: 12.5, lineHeight: 1.6 }}>1404 3600 KV · 5×2 bi-blade · 3S 18650 (3000 mAh) · 25 A AIO · 236 g target</p>
+              <p style={{ margin: "0 0 18px", color: C.mutedDark, fontSize: 12.5, lineHeight: 1.6 }}>1404 3600 KV + 5×2 at 3S is the bench gate: ≥ 7.5 g/W at 60 g/motor before any build.</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: "auto" }}>
                 <a href="/build-files#m35-lr" style={{ color: "#1A1206", background: "#E8A33D", padding: "10px 16px", borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>View spec card &amp; CAD</a>
                 <a href="/02-airframe/cad/m35-lr-5.0.stl" download style={{ color: C.white, border: "1px solid rgba(255,255,255,0.22)", padding: "10px 16px", borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>Download M35-LR STL</a>
@@ -433,10 +440,10 @@ export default function Overview() {
           <Lead dark>Open and repairable is the trade. On flight time, sensing and video, v0.1 is far behind, and none of it has been measured or flown yet.</Lead>
           <p className="table-scroll-hint" style={{ color: C.mutedDark }}>Swipe sideways to see every comparison column.</p>
           <div style={{ overflowX: "auto", border: "1px solid " + C.hairDark, borderRadius: 18, background: C.ink2 }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 680 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 900 }}>
               <thead>
                 <tr style={{ textAlign: "left" }}>
-                  {["", "DJI Mini 5 Pro (reference)", "Bungah M35-E v0.1", "Status"].map((h, i) => (
+                  {["", "DJI Mini 5 Pro", "M35-E v0.1", "M35-LR v0.2 (CAD)", "Status"].map((h, i) => (
                     <th key={i} style={{ padding: "16px 18px", borderBottom: "1px solid " + C.hairDark }}>
                       <Mono color={C.mutedDark}>{h}</Mono>
                     </th>
@@ -445,12 +452,12 @@ export default function Overview() {
               </thead>
               <tbody>
                 {([
-                  ["Flight weight", "249.9 g ±4 (DJI spec)", "224.36 g planning; expect 245–260 g", "Unmeasured"],
-                  ["Practical endurance", "~34–36 min (marketing)", "4–5 min practical", "Range only; never flown"],
-                  ["Position hold", "Vision + GNSS + LiDAR", "GPS-only outdoor, 1.5–2.5 m drift; no indoor hold", "Known issue"],
-                  ["Video link", "Proprietary O4 HD digital", "Analog 5.8 GHz, single linear antenna", "Known issue"],
-                  ["Repairability", "Factory depot / glued shell", "Open hardware, screwdriver-repairable", "Differentiator"],
-                  ["Remote ID", "Built-in", "Dronetag BS (RID000000257)", "Required if ≥ 250 g or Part 107"],
+                  ["Flight weight", "249.9 g ±4 (DJI spec)", "224.36 g planning; expect 245–260 g", "236 g CAD est", "Unmeasured · LR: CAD CONCEPT · UNBUILT"],
+                  ["Practical endurance", "~34–36 min (marketing)", "4–5 min practical", "24–28 min outdoor est · 33 min calm-air (unbuilt)", "Range only; never flown"],
+                  ["Position hold", "Vision + GNSS + LiDAR", "GPS-only outdoor, 1.5–2.5 m drift; no indoor hold", "GPS-only", "Known issue"],
+                  ["Video link", "Proprietary O4 HD digital", "Analog 5.8 GHz, single linear antenna", "Analog", "Known issue"],
+                  ["Repairability", "Factory depot / glued shell", "Open hardware, screwdriver-repairable", "Open hardware, screwdriver-repairable", "Differentiator"],
+                  ["Remote ID", "Built-in", "Dronetag BS (RID000000257)", "External module if ≥ 250 g or Part 107 (not selected)", "Required if ≥ 250 g or Part 107"],
                   [
                     "Price",
                     <>
@@ -465,7 +472,8 @@ export default function Overview() {
                       </a>
                       )
                     </>,
-                    "$868 assembled / $658 kit",
+                    "$549 kit / $658 BNF · indicative, not for public sale",
+                    "$749 target · indicative, not for public sale",
                     "Indicative — not for public sale",
                   ],
                 ] as ReactNode[][]).map((r) => (
@@ -476,8 +484,8 @@ export default function Overview() {
                         style={{
                           padding: "15px 18px",
                           borderBottom: "1px solid " + C.hairDark,
-                          fontWeight: i === 0 || i === 2 ? 600 : 400,
-                          color: i === 3 ? C.amber : i === 1 ? C.mutedDark : C.white,
+                          fontWeight: i === 0 || i === 2 || i === 3 ? 600 : 400,
+                          color: i === 4 ? C.amber : i === 1 ? C.mutedDark : C.white,
                           verticalAlign: "top",
                         }}
                       >
@@ -502,23 +510,29 @@ export default function Overview() {
       <section style={{ background: C.paper, padding: "80px 0" }}>
         <div style={wrap}>
           <div style={{ position: "relative", overflow: "hidden", borderRadius: 28, background: C.night, color: C.white, border: "1px solid " + C.hairDark, padding: "clamp(28px, 4.5vw, 52px)" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 28, alignItems: "center" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 28 }}>
               <div>
                 <Mono color={C.amber}>ROADMAP.md · PLANNING / TARGETS ONLY</Mono>
                 <H2 dark size="clamp(28px, 3.6vw, 42px)">
-                  From 4–5 min today to DJI Mini-class, in four stages
+                  Two chassis, one spine — where v0.1 stands and what v0.2 changes
                 </H2>
                 <Lead dark>A candid plan for why v0.1 flies 4–5 min practical and what each revision changes. Every figure after v0.1 is a target, not a promised spec or ship date.</Lead>
                 <Btn dark kind="glass" onClick={() => navigate("/specs")}>
                   See the roadmap & exit gates
                 </Btn>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 10 }}>
-                {ROADMAP.map((s) => (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 18 }}>
+                {[
+                  { id: "v0.1", name: "M35-E", flight: "4–5 min practical", label: "NOW", current: true },
+                  { id: "v0.2", name: "M35-LR", flight: "24–28 min outdoor (est) · 33 min calm-air", label: "CAD CONCEPT · UNBUILT", current: false },
+                  { id: "v0.3", name: "LR + 2-axis / 4K module", flight: "TARGET 26–30 min", label: "TARGETS / UNVERIFIED", current: false },
+                  { id: "v1.0", name: "folding arms · integrated PCB", flight: "TARGET 30+ min", label: "TARGETS / UNVERIFIED", current: false },
+                ].map((s) => (
                   <div key={s.id} style={{ borderTop: "2px solid " + (s.current ? C.amber : "rgba(255,255,255,0.16)"), paddingTop: 12 }}>
                     <Mono color={s.current ? C.amber : C.mutedDark}>{s.id}</Mono>
-                    <div style={{ fontFamily: DISPLAY, fontSize: 24, fontWeight: 700, letterSpacing: "-0.02em", margin: "8px 0 4px" }}>{s.current ? "4–5 min" : s.flight}</div>
-                    <Mono color={s.current ? C.mutedDark : C.amber}>{s.current ? "PRACTICAL · NOW" : "TARGETS / UNVERIFIED"}</Mono>
+                    <div style={{ fontSize: 14, fontWeight: 600, margin: "6px 0 2px", color: C.white }}>{s.name}</div>
+                    <div style={{ fontFamily: DISPLAY, fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em", margin: "4px 0 6px", lineHeight: 1.2 }}>{s.flight}</div>
+                    <Mono color={s.current ? C.mutedDark : C.amber}>{s.label}</Mono>
                   </div>
                 ))}
               </div>

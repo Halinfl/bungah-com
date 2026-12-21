@@ -136,7 +136,7 @@ export default function Specs() {
             </Pill>
           </div>
           <Lead dark>
-            Why v0.1-prototype flies 4–5 min practical today, what each revision changes, and what it actually takes to reach DJI Mini-class standards (&lt; 249 g, 25–35 min, stabilized 4K digital video, solid position hold) without closed-cloud lock-in. Nothing beyond v0.1-prototype is built, weighed or flown.
+            Why v0.1-prototype flies 4–5 min practical today, what each revision changes, and what it actually takes to reach DJI Mini-class standards (&lt; 249 g, 30+ min target, stabilized 4K digital video, solid position hold) without closed-cloud lock-in. Nothing beyond v0.1-prototype is built, weighed or flown.
           </Lead>
           <div style={{ position: "relative", height: 4, borderRadius: 999, background: "linear-gradient(90deg, " + C.amber + " 0%, " + C.amber + " 22%, rgba(224,145,50,0.25) 30%, rgba(255,255,255,0.10) 100%)", margin: "8px 0 22px" }} />
           <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 14 }}>
@@ -346,8 +346,9 @@ export default function Specs() {
           <H2>Indicative pricing</H2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
             {[
-              { k: "Kit", p: "$658", d: "Parts and printed frame, for builders who assemble it themselves." },
-              { k: "Assembled", p: "$868", d: "Built, bench-tested and flight-tested unit, once production is reached." },
+              // DECISION-PENDING-PARTNER: M35-E entry-kit default below (kit $549 · BNF $658), indicative, not for public sale, never final.
+              { k: "Kit", p: "$549", d: "M35-E entry kit: parts and printed frame, for builders who assemble it themselves." },
+              { k: "BNF", p: "$658", d: "M35-E bind-and-fly: built and bench-tested, ready to bind, once production is reached." },
             ].map((x) => (
               <div key={x.k} className="bg-card" style={{ position: "relative", border: "1px solid " + C.line, borderRadius: 20, padding: 28, background: C.white, overflow: "hidden" }}>
                 <span aria-hidden style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 4, background: C.amberDeep }} />

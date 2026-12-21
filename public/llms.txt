@@ -59,12 +59,12 @@
 - roadmap_status: PLANNING / TARGETS ONLY
 - post_v0.1_figures: TARGETS / UNVERIFIED   # not promised specs or ship dates
 - v0.1-prototype: 4-5 min practical, 245-260 g expected (current)
-- v0.2: target 12-18 min, < 249 g   # TARGETS / UNVERIFIED
-- v0.3: target 18-25 min, < 249 g   # TARGETS / UNVERIFIED
-- v1.0: target 25-35 min, < 249 g   # TARGETS / UNVERIFIED; NRE $250k-$1M+ ROM, UNVERIFIED
+- v0.2: M35-LR, 24-28 min outdoor (est) · 33 min calm-air, 236 g AUW target (CAD estimate)   # CAD CONCEPT · UNBUILT · ZERO PARTS WEIGHED
+- v0.3: LR + 2-axis / 4K module, target 26-30 min   # TARGETS / UNVERIFIED
+- v1.0: folding arms · integrated PCB, target 30+ min   # TARGETS / UNVERIFIED; NRE $250k-$1M+ ROM, UNVERIFIED
 
 ## Pricing
-- indicative_pricing: { kit_usd: 658, assembled_usd: 868, status: "INDICATIVE — NOT FOR PUBLIC SALE" }
+- indicative_pricing: { m35e_kit_usd: 549, m35e_bnf_usd: 658, m35lr_target_build_usd: 749, status: "INDICATIVE — NOT FOR PUBLIC SALE" }   # DECISION-PENDING-PARTNER: M35-E entry-kit default (kit $549 · BNF $658); M35-LR volume target $749
 
 ## Legal
 - faa_threshold_g: 250
@@ -93,7 +93,9 @@
 ## M35-LR cell-spine (5.0-inch) — CAD concept, unbuilt
 - status: CAD CONCEPT — UNBUILT · NOT FLOWN · NOTHING WEIGHED (separate from the M35-E v0.1-prototype above)
 - auw_target_g: 236
-- cruise_endurance: 33 min cruise target (unbuilt) — SPECULATION until bench and flight logs
+- cruise_endurance: 24-28 min outdoor (est) · 33 min calm-air cruise target (unbuilt) — SPECULATION until bench and flight logs
+- propulsion: 1404 3600 KV · 5×2 bi-blade · 3S 18650 (3000 mAh) · 25 A AIO · 236 g target
+- bench_gate: 1404 3600 KV + 5×2 at 3S is the bench gate: ≥ 7.5 g/W at 60 g/motor before any build.
 - target_build_usd: 749 — INDICATIVE — NOT FOR PUBLIC SALE
 - pack: 3x18650, cell spine; wheelbase 225 mm
 - [Frame STL, m35-lr-5.0.stl: 8,656 triangles, watertight] https://bungah.com/02-airframe/cad/m35-lr-5.0.stl

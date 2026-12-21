@@ -146,7 +146,7 @@ export default function BuildFiles() {
           </div>
           <h2 style={{ fontFamily: DISPLAY, fontSize: "clamp(24px, 3vw, 32px)", letterSpacing: "-0.02em", margin: "10px 0 8px", color: C.white }}>M35-LR cell-spine chassis files</h2>
           <p style={{ margin: "0 0 18px", color: "#B8BDC9", fontSize: 15, lineHeight: 1.6, maxWidth: 780 }}>
-            236 g AUW target (CAD estimate) · 33 min calm-air cruise target (unbuilt, not flight-tested) · 3×18650 cell-spine pack · $749 target build, indicative, not for public sale. Every mass is a CAD estimate; see lr-mass.md. The 236 g target is under the 250 g FAA threshold: under 250 g, recreational flight falls under 14 CFR 44809; at or over 250 g, FAA registration and Remote ID apply; any flight for pay is Part 107.
+            236 g AUW target (CAD estimate) · 24–28 min outdoor (est) · 33 min calm-air cruise target (unbuilt, not flight-tested) · 3×18650 cell-spine pack · $749 target build, indicative, not for public sale. Every mass is a CAD estimate; see lr-mass.md. The 236 g target is under the 250 g FAA threshold: under 250 g, recreational flight falls under 14 CFR 44809; at or over 250 g, FAA registration and Remote ID apply; any flight for pay is Part 107.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 10, marginBottom: 20 }}>
             {[
@@ -161,13 +161,16 @@ export default function BuildFiles() {
               </a>
             ))}
           </div>
+          <p style={{ margin: "-8px 0 18px", color: "#9AA0AC", fontSize: 12.5, lineHeight: 1.6 }}>Source: the M35-LR CAD and notes live in the bungah-com site repository (Halinfl/bungah-com), not yet in Halinfl/bungah-m35e; <a href="/build.json" style={{ color: "#E8A33D" }}>build.json</a> names the commit as <code>lr_artifact_source</code>. The M35-E files at chassis/S stay pinned to v0.1-prototype 77b1031.</p>
           <img
             src="/renders/lr-spec-card.svg"
-            alt="M35-LR cell-spine spec card: 236 g AUW target, 33 min cruise target (unbuilt), 3x18650 cell-spine pack, $749 target build, engineering callouts and plan view."
+            alt="M35-LR cell-spine spec card: 236 g AUW target, 24–28 min outdoor est · 33 min cruise target (unbuilt), 3x18650 cell-spine pack, $749 target build, engineering callouts and plan view."
             width={1200}
             height={630}
             style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", border: "1px solid #272930" }}
           />
+          <p style={{ margin: "14px 0 4px", color: "#D3D7DE", fontFamily: MONO, fontSize: 13, lineHeight: 1.6 }}>Propulsion: 1404 3600 KV · 5×2 bi-blade · 3S 18650 (3000 mAh) · 25 A AIO · 236 g target</p>
+          <p style={{ margin: "0 0 10px", color: "#9AA0AC", fontSize: 12.5, lineHeight: 1.6 }}>1404 3600 KV + 5×2 at 3S is the bench gate: ≥ 7.5 g/W at 60 g/motor before any build.</p>
           <p style={{ margin: "10px 0 18px", color: "#9AA0AC", fontSize: 12.5 }}>Spec card text is small on phones. <a href="/renders/lr-spec-card.svg" target="_blank" rel="noreferrer" style={{ color: "#E8A33D" }}>Open the spec card full size ↗</a></p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 12 }}>
             {[

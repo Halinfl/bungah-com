@@ -52,7 +52,7 @@ try {
 
   writeFileSync(
     resolve(root, "dist/build.json"),
-    JSON.stringify({ artifact_commit: info.artifact_commit, artifact_tag: manifest.version, site_commit: sha, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
+    JSON.stringify({ artifact_commit: info.artifact_commit, artifact_tag: manifest.version, site_commit: sha, lr_artifact_source: "bungah-com@" + sha, chassis_pins: { "chassis/S": { artifact_tag: "v0.1-prototype", artifact_commit: info.artifact_commit, repo: "Halinfl/bungah-m35e" }, "chassis/LR": { artifact_tag: "v0.2-dev", source: "bungah-com@" + sha, note: "M35-LR CAD is committed in Halinfl/bungah-com only; not yet published in Halinfl/bungah-m35e" } }, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
   );
 
   const llmsSrc = readFileSync(resolve(root, "public/llms.txt"), "utf8");

@@ -227,9 +227,9 @@ export const ROADMAP: RoadStage[] = [
   {
     id: "v0.2",
     when: "Next",
-    name: "Ultralight endurance airframe",
-    sub: "CNC 3K carbon fiber · Li-ion",
-    flight: "TARGET 12–18 min",
+    name: "M35-LR cell-spine",
+    sub: "5.0-inch cell-spine · 3×18650 · CAD concept, unbuilt",
+    flight: "24–28 min outdoor (est) · 33 min calm-air",
     auw: "TARGET < 249 g",
     changes: [
       "CNC-cut 3K carbon-fiber plates (20–24 g target) replace the 38.00 g printed frame; trades away home printability",
@@ -243,9 +243,9 @@ export const ROADMAP: RoadStage[] = [
   {
     id: "v0.3",
     when: "Later",
-    name: "Stabilized digital video",
-    sub: "Open / NDAA-clean digital HD · gimbal",
-    flight: "TARGET 18–25 min",
+    name: "LR + 2-axis / 4K module",
+    sub: "2-axis gimbal / 4K module on the LR spine",
+    flight: "TARGET 26–30 min",
     auw: "TARGET < 249 g",
     changes: [
       "Open or non-Covered-List digital HD link + 4K onboard recording replaces analog 5.8 GHz",
@@ -259,9 +259,9 @@ export const ROADMAP: RoadStage[] = [
   {
     id: "v1.0",
     when: "Goal",
-    name: "DJI Mini-class parity",
-    sub: "Custom PCB · folding shell · smart pack",
-    flight: "TARGET 25–35 min",
+    name: "Folding arms · integrated PCB",
+    sub: "Folding arms · integrated PCB",
+    flight: "TARGET 30+ min",
     auw: "TARGET < 249 g",
     changes: [
       "Single custom integrated mainboard (~12–15 g PCB target)",

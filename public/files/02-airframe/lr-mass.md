@@ -60,7 +60,7 @@ Cell length stays fixed at `65.0 mm` across all three variants. All variants mai
 
 ## 5. Endurance Note (`SPECULATION` until flight-logged)
 
-- **Headline spec:** `33 min` cruise target (unbuilt) — cruise endurance estimate on 3S 3000–3500 mAh 18650 pack (~33–38 Wh usable at ~60–68 W steady cruise at 236 g AUW on 5.0" low-pitch props). Requires bench thrust-stand and real-air flight logs to promote from `SPECULATION` to `FACT`.
+- **Headline spec:** `24–28 min` outdoor (est) · `33 min` cruise target (unbuilt) — cruise endurance estimate on 3S 3000–3500 mAh 18650 pack (~33–38 Wh usable at ~60–68 W steady cruise at 236 g AUW on 5.0" low-pitch props). Requires bench thrust-stand and real-air flight logs to promote from `SPECULATION` to `FACT`.
 
 ---
 

@@ -251,7 +251,8 @@
     "auw_target_g": 236,
     "cruise_endurance": {
       "target_min": 33,
-      "label": "33 min cruise target (unbuilt)",
+      "label": "24–28 min outdoor (est) · 33 min cruise target (unbuilt)",
+      "outdoor_estimate_min": "24–28",
       "basis": "SPECULATION until bench thrust-stand and flight logs"
     },
     "target_build_usd": {
@@ -259,6 +260,7 @@
       "status": "INDICATIVE — NOT FOR PUBLIC SALE"
     },
     "pack": "3x18650, cell spine",
+    "propulsion": "1404 3600 KV · 5×2 bi-blade · 3S 18650 (3000 mAh) · 25 A AIO · 236 g target",
     "wheelbase_mm": 225,
     "frame_stl": {
       "path": "/02-airframe/cad/m35-lr-5.0.stl",
@@ -285,8 +287,8 @@
       },
       {
         "path": "/files/02-airframe/lr-mass.md",
-        "sha256": "7b5a8931079cbddd54a29d2831ea2c5097f6fd400e9a77254d05afcdada44ad0",
-        "bytes": 5436
+        "sha256": "49544fe657fc91f7c3b96f63d4b55536393ee02db473cdadfb4b2dc22d7968e1",
+        "bytes": 5467
       }
     ],
     "renders": [
@@ -297,8 +299,8 @@
       },
       {
         "path": "/renders/lr-side-ortho.png",
-        "sha256": "8955935076425e6065af13d4248e6b6c01dd1ecebc27f8295235b83ac1a4afd7",
-        "bytes": 110622
+        "sha256": "1210d2f3f3db667e823cdea4d1aa843c8ff82fa4f1aa22a0597bedda59948417",
+        "bytes": 113399
       },
       {
         "path": "/renders/lr-top.png",
@@ -317,9 +319,9 @@
       },
       {
         "path": "/renders/lr-spec-card.svg",
-        "sha256": "6b525103f053d2d1a738baae144b3fb295ac0c242479d3d8eee6aed0f4d01db5",
-        "bytes": 9540,
-        "note": "33 min labeled CRUISE TARGET, with UNBUILT · NOT FLOWN beneath"
+        "sha256": "d7a87803ce58f4c56358acd310473d62903b9c5efa80b19d0beb452df606aa18",
+        "bytes": 10005,
+        "note": "24–28 min outdoor est · 33 min labeled CRUISE TARGET, with UNBUILT · NOT FLOWN beneath"
       }
     ],
     "source_repo": "not yet published in Halinfl/bungah-m35e (site-only files)"

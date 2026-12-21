@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Bungah M35-LR cell-spine 5-inch chassis spec card: 236 g AUW, 33 min cruise target (unbuilt), 3x18650 pack, $749 target">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Bungah M35-LR cell-spine 5-inch chassis spec card: 236 g AUW, 24–28 min outdoor est · 33 min cruise target (unbuilt), 3x18650 pack, $749 target">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#121316"/>
@@ -52,9 +52,10 @@
 
     <!-- Card 2 -->
     <rect x="182" y="0" width="166" height="106" rx="10" fill="#16181D" stroke="#262932" stroke-width="1.2"/>
-    <text x="200" y="48" font-family="Inter, 'Segoe UI', sans-serif" font-size="38" font-weight="700" fill="#F4F5F7">33<tspan font-size="20" font-weight="500" fill="#9CA1AE"> min</tspan></text>
-    <text x="200" y="74" font-family="Inter, 'Segoe UI', sans-serif" font-size="11" font-weight="600" letter-spacing="1.6" fill="#E8A33D">CRUISE TARGET</text>
-    <text x="200" y="92" font-family="Inter, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#E8A33D">UNBUILT · NOT FLOWN</text>
+    <text x="200" y="46" font-family="Inter, 'Segoe UI', sans-serif" font-size="27" font-weight="700" fill="#F4F5F7">24–28<tspan font-size="15" font-weight="500" fill="#9CA1AE"> min</tspan></text>
+    <text x="200" y="68" font-family="Inter, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#E8A33D">OUTDOOR EST · UNBUILT</text>
+    <text x="200" y="84" font-family="Inter, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#E8A33D">· 33 MIN CALM-AIR CRUISE</text>
+    <text x="200" y="98" font-family="Inter, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#E8A33D">UNBUILT · NOT FLOWN</text>
 
     <!-- Card 3 -->
     <rect x="364" y="0" width="166" height="106" rx="10" fill="#16181D" stroke="#262932" stroke-width="1.2"/>
@@ -125,6 +126,8 @@
     <text x="0" y="176" text-anchor="middle" font-family="Inter, 'Segoe UI', sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#8C919D">PLAN VIEW · 225 MM WB · 39.4 MM WAIST</text>
   </g>
 
+  <!-- Propulsion -->
+  <text x="600" y="560" text-anchor="middle" font-family="Inter, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="1.2" fill="#E8A33D">1404 3600 KV · 5×2 BI-BLADE · 3S 18650 (3000 mAh) · 25 A AIO · 236 G TARGET</text>
   <!-- Footer -->
   <text x="64" y="576" font-family="Inter, 'Segoe UI', sans-serif" font-size="11" letter-spacing="1.6" fill="#636875">BUNGAH.COM/BUILD-FILES  ·  M35-LR-5.0.STL (WATERTIGHT, 8,656 TRIS)</text>
   <text x="1136" y="576" text-anchor="end" font-family="Inter, 'Segoe UI', sans-serif" font-size="11" letter-spacing="1.6" fill="#636875">PARAMETRIC OPENSCAD · 4.5 / 5.0 / 5.5</text>

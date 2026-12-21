@@ -43,6 +43,13 @@ try {
   writeFileSync(resolve(root, "dist/build-files/index.html"), bf);
   writeFileSync(resolve(root, "dist/build-files.html"), bf);
 
+  // /chassis/S and /chassis/s serve the Overview with the original M35-E hero.
+  const cs = page("/chassis/S");
+  for (const d of ["dist/chassis/S", "dist/chassis/s"]) {
+    mkdirSync(resolve(root, d), { recursive: true });
+    writeFileSync(resolve(root, d, "index.html"), cs);
+  }
+
   writeFileSync(
     resolve(root, "dist/build.json"),
     JSON.stringify({ artifact_commit: info.artifact_commit, artifact_tag: manifest.version, site_commit: sha, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
@@ -63,7 +70,7 @@ try {
     "",
   ].join("\n");
   writeFileSync(resolve(root, "dist/llms.txt"), header + llmsSrc);
-  console.log("prerender: / and /build-files prerendered; build.json + llms.txt written; build " + sha);
+  console.log("prerender: /, /build-files and /chassis/S,/chassis/s prerendered; build.json + llms.txt written; build " + sha);
 } finally {
   rmSync(ssrDir, { recursive: true, force: true });
 }

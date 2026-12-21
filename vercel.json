@@ -130,6 +130,30 @@
     {
       "source": "/files/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/chassis/S",
+      "destination": "/chassis/S/index.html"
+    },
+    {
+      "source": "/chassis/S/",
+      "destination": "/chassis/S/index.html"
+    },
+    {
+      "source": "/chassis/s",
+      "destination": "/chassis/s/index.html"
+    },
+    {
+      "source": "/chassis/s/",
+      "destination": "/chassis/s/index.html"
+    },
+    {
+      "source": "/build-files",
+      "destination": "/build-files/index.html"
+    },
+    {
+      "source": "/build-files/",
+      "destination": "/build-files/index.html"
     }
   ]
 }

@@ -89,3 +89,16 @@
 - [GitHub repository — open-source Bungah M35-E] https://github.com/Halinfl/bungah-m35e
 - [GitHub Issues — report bugs and track fixes] https://github.com/Halinfl/bungah-m35e/issues
 - [GitHub Issues API — list and query issues; open issues or pull requests with GitHub auth] https://api.github.com/repos/Halinfl/bungah-m35e/issues
+
+## M35-LR cell-spine (5.0-inch) — CAD concept, unbuilt
+- status: CAD CONCEPT — UNBUILT · NOT FLOWN · NOTHING WEIGHED (separate from the M35-E v0.1-prototype above)
+- auw_target_g: 236
+- cruise_endurance: 33 min cruise target (unbuilt) — SPECULATION until bench and flight logs
+- target_build_usd: 749 — INDICATIVE — NOT FOR PUBLIC SALE
+- pack: 3x18650, cell spine; wheelbase 225 mm
+- [Frame STL, m35-lr-5.0.stl: 8,656 triangles, watertight] https://bungah.com/02-airframe/cad/m35-lr-5.0.stl
+- [Parametric OpenSCAD, 4.5 / 5.0 / 5.5] https://bungah.com/files/02-airframe/cad/m35-lr.scad
+- [TPU parts OpenSCAD] https://bungah.com/files/02-airframe/cad/m35-lr-tpu.scad
+- [Mass, CG and endurance notes] https://bungah.com/files/02-airframe/lr-mass.md
+- [Spec card SVG] https://bungah.com/renders/lr-spec-card.svg
+- chassis/S: the M35-E 3.5-inch prototype stays live at https://bungah.com/chassis/S (4-5 min practical)

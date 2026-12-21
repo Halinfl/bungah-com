@@ -137,6 +137,53 @@ export default function BuildFiles() {
           </div>
         </div>
       </section>
+
+      <section id="m35-lr" aria-label="M35-LR cell-spine, unbuilt CAD concept" style={{ background: "#0E0E10", color: C.white, padding: "44px 0", borderBottom: "1px solid " + C.hairDark, scrollMarginTop: 80 }}>
+        <div style={wrap}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
+            <Mono color="#E8A33D">M35-LR · 5.0-INCH CELL-SPINE · SEPARATE FROM THE v0.1-PROTOTYPE FILES BELOW</Mono>
+            <Mono color="#E8A33D">CAD CONCEPT · UNBUILT · ZERO PARTS WEIGHED</Mono>
+          </div>
+          <h2 style={{ fontFamily: DISPLAY, fontSize: "clamp(24px, 3vw, 32px)", letterSpacing: "-0.02em", margin: "10px 0 8px", color: C.white }}>M35-LR cell-spine chassis files</h2>
+          <p style={{ margin: "0 0 18px", color: "#B8BDC9", fontSize: 15, lineHeight: 1.6, maxWidth: 780 }}>
+            236 g AUW target (CAD estimate) · 33 min calm-air cruise target (unbuilt, not flight-tested) · 3×18650 cell-spine pack · $749 target build, indicative, not for public sale. Every mass is a CAD estimate; see lr-mass.md. The 236 g target is under the 250 g FAA threshold: under 250 g, recreational flight falls under 14 CFR 44809; at or over 250 g, FAA registration and Remote ID apply; any flight for pay is Part 107.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 10, marginBottom: 20 }}>
+            {[
+              ["/02-airframe/cad/m35-lr-5.0.stl", "m35-lr-5.0.stl", "Frame STL · 8,656 tris · watertight", true],
+              ["/files/02-airframe/cad/m35-lr.scad", "m35-lr.scad", "Parametric OpenSCAD · 4.5 / 5.0 / 5.5", true],
+              ["/files/02-airframe/cad/m35-lr-tpu.scad", "m35-lr-tpu.scad", "TPU parts, OpenSCAD", true],
+              ["/files/02-airframe/lr-mass.md", "lr-mass.md", "Mass, CG and endurance notes", false],
+            ].map(([href, name, desc, dl]) => (
+              <a key={name as string} href={href as string} download={dl ? true : undefined} style={{ display: "block", padding: "12px 14px", borderRadius: 10, border: "1px solid #272930", background: "#141519", textDecoration: "none" }}>
+                <span style={{ display: "block", color: "#E8A33D", fontFamily: MONO, fontSize: 13, fontWeight: 600 }}>{name as string} {dl ? "↓" : "↗"}</span>
+                <span style={{ display: "block", color: "#9AA0AC", fontSize: 12.5, marginTop: 4 }}>{desc as string}</span>
+              </a>
+            ))}
+          </div>
+          <img
+            src="/renders/lr-spec-card.svg"
+            alt="M35-LR cell-spine spec card: 236 g AUW target, 33 min cruise target (unbuilt), 3x18650 cell-spine pack, $749 target build, engineering callouts and plan view."
+            width={1200}
+            height={630}
+            style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", border: "1px solid #272930" }}
+          />
+          <p style={{ margin: "10px 0 18px", color: "#9AA0AC", fontSize: 12.5 }}>Spec card text is small on phones. <a href="/renders/lr-spec-card.svg" target="_blank" rel="noreferrer" style={{ color: "#E8A33D" }}>Open the spec card full size ↗</a></p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 12 }}>
+            {[
+              ["/renders/lr-side-ortho.png", "Side elevation", "CAD render: M35-LR side elevation with callouts for the amber collars, inverted AIO and camera beak"],
+              ["/renders/lr-top.png", "Top plan", "CAD render: M35-LR top plan showing the narrow waist, three 18650 cells and 5-inch props"],
+              ["/renders/lr-tail-detail.png", "Tail detail", "CAD render: M35-LR tail close-up of the twin rear 18650 cell ends, tail bumper and rear collar"],
+              ["/renders/lr-exploded.png", "Exploded view", "CAD render: M35-LR exploded view separating cells, collars, arms, AIO, camera, motors and props"],
+            ].map(([src, label, alt]) => (
+              <a key={src as string} href={src as string} target="_blank" rel="noreferrer" style={{ display: "block", borderRadius: 10, overflow: "hidden", border: "1px solid #272930", background: "#0B0B0D", textDecoration: "none" }}>
+                <img src={src as string} alt={alt as string} loading="lazy" width={2000} height={1400} style={{ width: "100%", height: "auto", display: "block" }} />
+                <span style={{ display: "block", padding: "8px 12px", color: "#D3D7DE", fontFamily: MONO, fontSize: 12 }}>{label as string} · CAD RENDER · UNBUILT ↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
       <section style={{ background: C.paper, padding: "36px 0 80px" }}>
         <div style={wrap}>
           <div style={{ marginBottom: 40 }}>

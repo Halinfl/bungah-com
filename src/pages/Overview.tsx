@@ -1,73 +1,100 @@
 import { type ReactNode, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { HERO_STL_LINE, STL } from "../data/artifacts";
 import { BINARY, C, DISPLAY, GITHUB_ISSUES, GITHUB_REPO, MONO, RENDER_LABEL, ROADMAP, SCENARIOS, SPARES } from "../data/site";
 import { Brackets, Btn, H2, Lead, Mono, Pill, Render, Serif, wrap } from "../components/ui";
 
 export default function Overview() {
   const navigate = useNavigate();
+  const location = useLocation();
+  // /chassis/S (and /chassis/s) keeps the original M35-E 3.5-inch prototype hero.
+  const isChassisS = /^\/chassis\/s\/?$/i.test(location.pathname);
   const [scenario, setScenario] = useState("repair");
   const sc = SCENARIOS.find((s) => s.id === scenario) || SCENARIOS[0];
 
   return (
     <main>
-      <section className="hero-section" style={{ position: "relative", background: C.obsidian, color: C.white, overflow: "hidden", minHeight: 640 }}>
-        <div className="hero-media" style={{ position: "absolute", inset: 0 }}>
-          <img
-            src="/renders/hero-drone.png"
-            alt="Concept render: compact dark 3D-printed quadrotor with an amber accent stripe, rim-lit on a black studio background"
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "72% 48%", display: "block" }}
-          />
-          <div className="hero-shade-desktop" aria-hidden style={{ position: "absolute", inset: 0, background: "radial-gradient(60% 70% at 72% 48%, rgba(5,6,8,0) 0%, rgba(5,6,8,0.35) 55%, rgba(5,6,8,0.92) 100%)" }} />
-          <div className="hero-shade-desktop" aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(5,6,8,0.97) 0%, rgba(5,6,8,0.86) 38%, rgba(5,6,8,0.25) 70%, rgba(5,6,8,0.55) 100%)" }} />
-          <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(5,6,8,0.2) 0%, rgba(5,6,8,0) 40%, rgba(5,6,8,0.95) 100%)" }} />
-          <div className="hero-caption" style={{ position: "absolute", right: 20, bottom: 18, left: "auto", padding: "5px 10px", borderRadius: 6, background: "rgba(5,6,8,0.72)", border: "1px solid rgba(255,255,255,0.14)" }}>
-            <Mono color="#E8EAEE" spacing="0.08em">
-              {RENDER_LABEL}
-            </Mono>
-          </div>
-        </div>
-        <Brackets inset={16} />
-        <div className="hero-copy" style={{ ...wrap, position: "relative", padding: "84px 20px 96px" }}>
-          <div style={{ maxWidth: 660 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "6px 12px", borderRadius: 999, border: "1px solid rgba(224,145,50,0.45)", background: "rgba(224,145,50,0.10)" }}>
-              <span aria-hidden style={{ width: 6, height: 6, borderRadius: 999, background: C.amber }} />
-              <Mono color={C.amber}>Open-source drone kit · 3.5-inch · INAV</Mono>
+      {isChassisS ? (
+        <section className="hero-section hero-m35e" style={{ position: "relative", background: C.obsidian, color: C.white, overflow: "hidden", minHeight: 640 }}>
+          <div className="hero-media" style={{ position: "absolute", inset: 0 }}>
+            <img
+              src="/renders/hero-drone.png"
+              alt="Concept render: compact dark 3D-printed quadrotor with an amber accent stripe, rim-lit on a black studio background"
+              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "72% 48%", display: "block" }}
+            />
+            <div className="hero-shade-desktop" aria-hidden style={{ position: "absolute", inset: 0, background: "radial-gradient(60% 70% at 72% 48%, rgba(5,6,8,0) 0%, rgba(5,6,8,0.35) 55%, rgba(5,6,8,0.92) 100%)" }} />
+            <div className="hero-shade-desktop" aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(5,6,8,0.97) 0%, rgba(5,6,8,0.86) 38%, rgba(5,6,8,0.25) 70%, rgba(5,6,8,0.55) 100%)" }} />
+            <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(5,6,8,0.2) 0%, rgba(5,6,8,0) 40%, rgba(5,6,8,0.95) 100%)" }} />
+            <div className="hero-caption" style={{ position: "absolute", right: 20, bottom: 18, left: "auto", padding: "5px 10px", borderRadius: 6, background: "rgba(5,6,8,0.72)", border: "1px solid rgba(255,255,255,0.14)" }}>
+              <Mono color="#E8EAEE" spacing="0.08em">
+                {RENDER_LABEL}
+              </Mono>
             </div>
-            <h1 style={{ fontFamily: DISPLAY, fontWeight: 700, letterSpacing: "-0.035em", fontSize: "clamp(44px, 6.6vw, 76px)", lineHeight: 0.98, margin: "22px 0 22px" }}>
-              Own the sky.
-              <br />
-              <span style={{ color: C.amber }}>Fix what breaks.</span>
-            </h1>
-            <p style={{ fontSize: 18, lineHeight: 1.65, color: "#D3D7DE", maxWidth: 540, margin: "0 0 12px" }}>
-              Bungah is named for a honeybadger who doesn't care if something breaks, because he has the tools to fix it and get back in the air.
-            </p>
-            <p style={{ fontSize: 16, lineHeight: 1.65, color: C.mutedDark, maxWidth: 540, margin: "0 0 30px" }}>
-              The M35-E is an open-source quadrotor: a frame you print yourself, off-the-shelf parts, and files anyone can read, change and repair.
-            </p>
-            <div className="hero-cta-primary" style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
-              <a
-                href="/BUILD-GUIDE.md"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minHeight: 48,
-                  padding: "0 22px",
-                  borderRadius: 999,
-                  background: C.amber,
-                  color: "#1A1206",
-                  fontWeight: 600,
-                  fontSize: 15,
-                  textDecoration: "none",
-                }}
-              >
-                Build guide
-              </a>
-              <div className="hero-cta-stl" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+          </div>
+          <Brackets inset={16} />
+          <div className="hero-copy" style={{ ...wrap, position: "relative", padding: "84px 20px 96px" }}>
+            <div style={{ maxWidth: 660 }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "6px 12px", borderRadius: 999, border: "1px solid rgba(224,145,50,0.45)", background: "rgba(224,145,50,0.10)" }}>
+                <span aria-hidden style={{ width: 6, height: 6, borderRadius: 999, background: C.amber }} />
+                <Mono color={C.amber}>Open-source drone kit · 3.5-inch · INAV</Mono>
+              </div>
+              <h1 style={{ fontFamily: DISPLAY, fontWeight: 700, letterSpacing: "-0.035em", fontSize: "clamp(44px, 6.6vw, 76px)", lineHeight: 0.98, margin: "22px 0 22px" }}>
+                Own the sky.
+                <br />
+                <span style={{ color: C.amber }}>Fix what breaks.</span>
+              </h1>
+              <p style={{ fontSize: 18, lineHeight: 1.65, color: "#D3D7DE", maxWidth: 540, margin: "0 0 12px" }}>
+                Bungah is named for a honeybadger who doesn't care if something breaks, because he has the tools to fix it and get back in the air.
+              </p>
+              <p style={{ fontSize: 16, lineHeight: 1.65, color: C.mutedDark, maxWidth: 540, margin: "0 0 30px" }}>
+                The M35-E is an open-source quadrotor: a frame you print yourself, off-the-shelf parts, and files anyone can read, change and repair.
+              </p>
+              <div className="hero-cta-primary" style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
                 <a
-                  href="/02-airframe/cad/m35e-frame.stl"
-                  download
+                  href="/BUILD-GUIDE.md"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    minHeight: 48,
+                    padding: "0 22px",
+                    borderRadius: 999,
+                    background: C.amber,
+                    color: "#1A1206",
+                    fontWeight: 600,
+                    fontSize: 15,
+                    textDecoration: "none",
+                  }}
+                >
+                  Build guide
+                </a>
+                <div className="hero-cta-stl" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+                  <a
+                    href="/02-airframe/cad/m35e-frame.stl"
+                    download
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      minHeight: 48,
+                      padding: "0 22px",
+                      borderRadius: 999,
+                      border: "1px solid rgba(255,255,255,0.22)",
+                      background: "rgba(255,255,255,0.06)",
+                      color: C.white,
+                      fontWeight: 600,
+                      fontSize: 15,
+                      textDecoration: "none",
+                    }}
+                  >
+                    Download STL
+                  </a>
+                  <span className="hero-stl-sha" style={{ fontFamily: MONO, fontSize: 11.5, color: C.mutedDark, whiteSpace: "nowrap" }} title={"sha256 " + STL.sha256}>
+                    {HERO_STL_LINE}
+                  </span>
+                </div>
+                <a
+                  href="/KNOWN-ISSUES.md"
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -83,78 +110,167 @@ export default function Overview() {
                     textDecoration: "none",
                   }}
                 >
-                  Download STL
+                  Known issues
                 </a>
-                <span className="hero-stl-sha" style={{ fontFamily: MONO, fontSize: 11.5, color: C.mutedDark, whiteSpace: "nowrap" }} title={"sha256 " + STL.sha256}>
-                  {HERO_STL_LINE}
-                </span>
               </div>
-              <a
-                href="/KNOWN-ISSUES.md"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minHeight: 48,
-                  padding: "0 22px",
-                  borderRadius: 999,
-                  border: "1px solid rgba(255,255,255,0.22)",
-                  background: "rgba(255,255,255,0.06)",
-                  color: C.white,
-                  fontWeight: 600,
-                  fontSize: 15,
-                  textDecoration: "none",
-                }}
-              >
-                Known issues
-              </a>
-            </div>
-            <p className="hero-cta-secondary" style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "0 0 24px", fontSize: 14 }}>
-              <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" style={{ color: C.amber, fontWeight: 600 }}>
-                GitHub repo ↗
-              </a>
-              <a href={GITHUB_ISSUES} target="_blank" rel="noopener noreferrer" style={{ color: C.amber, fontWeight: 600 }}>
-                GitHub issues ↗
-              </a>
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {['3.5" PAHT-CF / PET-CF', "INAV · GPL-3.0", "CERN-OHL-S-2.0", "DOCS · CC-BY-SA-4.0"].map((p) => (
+              <p className="hero-cta-secondary" style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "0 0 24px", fontSize: 14 }}>
+                <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" style={{ color: C.amber, fontWeight: 600 }}>
+                  GitHub repo ↗
+                </a>
+                <a href={GITHUB_ISSUES} target="_blank" rel="noopener noreferrer" style={{ color: C.amber, fontWeight: 600 }}>
+                  GitHub issues ↗
+                </a>
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {['3.5" PAHT-CF / PET-CF', "INAV · GPL-3.0", "CERN-OHL-S-2.0", "DOCS · CC-BY-SA-4.0"].map((p) => (
+                  <span
+                    key={p}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      minHeight: 34,
+                      padding: "4px 13px",
+                      borderRadius: 999,
+                      border: "1px solid rgba(255,255,255,0.16)",
+                      background: "rgba(255,255,255,0.06)",
+                      backdropFilter: "blur(12px)",
+                      WebkitBackdropFilter: "blur(12px)",
+                    }}
+                  >
+                    <Mono color="#E8EAEE">{p}</Mono>
+                  </span>
+                ))}
                 <span
-                  key={p}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
                     minHeight: 34,
                     padding: "4px 13px",
                     borderRadius: 999,
-                    border: "1px solid rgba(255,255,255,0.16)",
-                    background: "rgba(255,255,255,0.06)",
+                    border: "1px solid rgba(224,145,50,0.6)",
+                    background: "rgba(224,145,50,0.14)",
                     backdropFilter: "blur(12px)",
                     WebkitBackdropFilter: "blur(12px)",
                   }}
                 >
-                  <Mono color="#E8EAEE">{p}</Mono>
+                  <Mono color={C.amber}>0/5 MEASURED · NEVER FLOWN</Mono>
                 </span>
-              ))}
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  minHeight: 34,
-                  padding: "4px 13px",
-                  borderRadius: 999,
-                  border: "1px solid rgba(224,145,50,0.6)",
-                  background: "rgba(224,145,50,0.14)",
-                  backdropFilter: "blur(12px)",
-                  WebkitBackdropFilter: "blur(12px)",
-                }}
-              >
-                <Mono color={C.amber}>0/5 MEASURED · NEVER FLOWN</Mono>
-              </span>
+              </div>
+              <p style={{ margin: "10px 0 0", fontSize: 13, fontFamily: MONO, color: C.mutedDark }}>
+                the five: battery · AIO · frame · VTX · TPU
+              </p>
             </div>
-            <p style={{ margin: "10px 0 0", fontSize: 13, fontFamily: MONO, color: C.mutedDark }}>
-              the five: battery · AIO · frame · VTX · TPU
+          </div>
+        </section>
+      ) : (
+        <section className="hero-section lr-hero" aria-label="M35-LR 5-inch cell-spine, CAD concept" style={{ position: "relative", background: "radial-gradient(70% 90% at 75% 45%, #1B1E25 0%, #0E1014 55%, #07080A 100%)", color: C.white, overflow: "hidden" }}>
+          <Brackets inset={16} />
+          <div className="lr-hero-grid" style={{ ...wrap, position: "relative", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.08fr)", gap: 28, alignItems: "center", padding: "64px 20px 64px" }}>
+            <div className="lr-hero-copy" style={{ maxWidth: 600 }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "6px 12px", borderRadius: 999, border: "1px solid rgba(224,145,50,0.45)", background: "rgba(224,145,50,0.10)" }}>
+                <span aria-hidden style={{ width: 6, height: 6, borderRadius: 999, background: C.amber }} />
+                <Mono color={C.amber}>M35-LR · 5.0-INCH CELL-SPINE · CAD CONCEPT · UNBUILT · ZERO PARTS WEIGHED</Mono>
+              </div>
+              <h1 style={{ fontFamily: DISPLAY, fontWeight: 700, letterSpacing: "-0.035em", fontSize: "clamp(42px, 5.6vw, 68px)", lineHeight: 0.98, margin: "22px 0 20px" }}>
+                Own the sky.
+                <br />
+                <span style={{ color: C.amber }}>Fix what breaks.</span>
+              </h1>
+              <p style={{ fontSize: 18, lineHeight: 1.6, color: "#D3D7DE", margin: "0 0 12px" }}>
+                Meet the <strong style={{ color: C.white }}>M35-LR</strong>, a 5-inch open-source cell-spine chassis: three 18650 cells form the fuselage, held by amber collars, with nothing on top.
+              </p>
+              <p style={{ fontSize: 15.5, lineHeight: 1.6, color: C.mutedDark, margin: "0 0 20px" }}>
+                It is a CAD concept only: unbuilt, never flown, zero parts weighed. The current 3.5-inch M35-E prototype stays live at{" "}
+                <a href="/chassis/S" style={{ color: C.amber, fontWeight: 600 }}>chassis/S</a>.
+              </p>
+              <ul className="lr-hero-facts" style={{ listStyle: "none", padding: 0, margin: "0 0 14px", display: "flex", flexDirection: "column", gap: 6 }}>
+              {[
+                ["236 g", "AUW TARGET · CAD ESTIMATE"],
+                ["33 min", "CALM-AIR CRUISE TARGET · UNBUILT"],
+                ["$749", "TARGET BUILD · INDICATIVE, NOT FOR PUBLIC SALE"],
+              ].map(([v, k]) => (
+                <li key={k} style={{ display: "flex", alignItems: "baseline", gap: 12, border: "1px solid #272930", borderRadius: 10, padding: "8px 14px", background: "rgba(20,21,25,0.7)" }}>
+                  <span style={{ fontFamily: DISPLAY, fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em", minWidth: 72 }}>{v}</span>
+                  <span style={{ fontFamily: MONO, fontSize: 11.5, letterSpacing: "0.06em", lineHeight: 1.45, color: C.amber }}>{k}</span>
+                </li>
+              ))}
+            </ul>
+              <p style={{ fontSize: 13, lineHeight: 1.55, color: C.mutedDark, margin: "0 0 8px" }}>
+                33 min is an unbuilt calm-air cruise target, not a flown result. $749 is an indicative target build, not for public sale. Every M35-LR mass is a CAD estimate.
+              </p>
+              <p style={{ fontSize: 13, lineHeight: 1.55, color: C.mutedDark, margin: "0 0 22px" }}>
+                The 236 g CAD estimate is under the 250 g FAA threshold. Under 250 g, recreational flight falls under 14 CFR 44809 (TRUST required); at or over 250 g, FAA registration and Remote ID apply. Any flight for pay is Part 107 at any weight.
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 14 }}>
+                <a href="/build-files#m35-lr" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48, padding: "0 22px", borderRadius: 999, background: C.amber, color: "#1A1206", fontWeight: 600, fontSize: 15, textDecoration: "none" }}>M35-LR spec card &amp; CAD</a>
+                <a href="/02-airframe/cad/m35-lr-5.0.stl" download style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48, padding: "0 22px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.22)", background: "rgba(255,255,255,0.06)", color: C.white, fontWeight: 600, fontSize: 15, textDecoration: "none" }}>Download M35-LR STL</a>
+                <a href="/chassis/S" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 48, padding: "0 22px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.22)", background: "rgba(255,255,255,0.06)", color: C.white, fontWeight: 600, fontSize: 15, textDecoration: "none" }}>M35-E prototype (chassis/S)</a>
+              </div>
+              <p style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: 0, fontSize: 14 }}>
+                <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" style={{ color: C.amber, fontWeight: 600 }}>GitHub repo ↗</a>
+                <a href={GITHUB_ISSUES} target="_blank" rel="noopener noreferrer" style={{ color: C.amber, fontWeight: 600 }}>GitHub issues ↗</a>
+              </p>
+            </div>
+            <figure className="lr-hero-figure" style={{ margin: 0, position: "relative" }}>
+              <div aria-hidden style={{ position: "absolute", inset: "-8% -4%", background: "radial-gradient(closest-side, rgba(232,163,61,0.10), rgba(232,163,61,0) 70%), radial-gradient(closest-side, rgba(255,255,255,0.07), rgba(255,255,255,0) 75%)", pointerEvents: "none" }} />
+              {/* Crop the transparent padding of the 2000x1400 render (content spans y 506-921) so the airframe reads large. */}
+              <div style={{ position: "relative", width: "100%", aspectRatio: "2000 / 480", overflow: "hidden" }}>
+                <img
+                  src="/renders/lr-hero.png"
+                  alt="CAD render of the unbuilt M35-LR 5-inch cell-spine quadrotor, three-quarter front view, showing the exposed 3x18650 cell spine, amber collars and 5-inch props"
+                  width={2000}
+                  height={1400}
+                  style={{ position: "absolute", left: 0, top: "-98.96%", width: "100%", height: "auto", display: "block" }}
+                />
+              </div>
+              <figcaption style={{ marginTop: 10, textAlign: "right" }}>
+                <Mono color="#C9CDD6" spacing="0.08em">M35-LR · CAD CONCEPT · UNBUILT · ZERO PARTS WEIGHED</Mono>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
+
+      <section aria-label="Chassis lineup" style={{ background: "#0E0E10", color: C.white, borderBottom: "1px solid " + C.hairDark, padding: "48px 0" }}>
+        <div style={wrap}>
+          <div style={{ marginBottom: 22 }}>
+            <Mono color={C.amber}>CHASSIS LINEUP</Mono>
+            <h2 style={{ fontFamily: DISPLAY, fontSize: "clamp(24px, 3vw, 32px)", letterSpacing: "-0.02em", margin: "8px 0 6px", color: C.white }}>Two chassis, two stages</h2>
+            <p style={{ margin: 0, color: "#B8BDC9", fontSize: 15, maxWidth: 720, lineHeight: 1.6 }}>
+              The M35-E is the current 3.5-inch prototype. The M35-LR is a newer 5-inch cell-spine design that exists only as CAD: unbuilt, unflown, nothing weighed.
             </p>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 20 }}>
+            <div style={{ border: "1px solid " + C.hairDark, borderRadius: 12, padding: 24, background: "#111216", display: "flex", flexDirection: "column" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
+                <Mono color={C.mutedDark}>M35-E · 3.5-INCH FDM · CHASSIS/S</Mono>
+                <Mono color={C.amber}>CURRENT PROTOTYPE</Mono>
+              </div>
+              <div style={{ height: 150, margin: "14px 0 6px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <img src="/renders/hero-drone.png" alt="Concept render of the M35-E 3.5-inch prototype quadrotor on a dark studio background" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block", mixBlendMode: "lighten" }} />
+              </div>
+              <h3 style={{ fontFamily: DISPLAY, fontSize: 26, margin: "10px 0 8px", color: C.white }}>245–260 g · 4–5 min</h3>
+              <p style={{ margin: "0 0 18px", color: C.mutedDark, fontSize: 15, lineHeight: 1.6 }}>Expected mass and practical endurance, range only; never flown. The original 3.5-inch FDM-printed INAV prototype stays live at /chassis/S as the baseline.</p>
+              <div style={{ marginTop: "auto" }}>
+                <a href="/chassis/S" style={{ color: C.white, border: "1px solid rgba(255,255,255,0.22)", padding: "10px 16px", borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: "none", display: "inline-block" }}>Open chassis/S (M35-E)</a>
+              </div>
+            </div>
+            <div style={{ border: "1px solid rgba(232,163,61,0.45)", borderRadius: 12, padding: 24, background: "#141519", display: "flex", flexDirection: "column" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
+                <Mono color="#E8A33D">M35-LR · 5.0-INCH CELL-SPINE</Mono>
+                <Mono color="#E8A33D">CAD CONCEPT · UNBUILT · ZERO PARTS WEIGHED</Mono>
+              </div>
+              <div style={{ height: 150, margin: "14px 0 6px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <img src="/renders/lr-hero.png" alt="CAD render of the unbuilt M35-LR 5-inch cell-spine quadrotor, three-quarter front view, with exposed 3x18650 cells and amber collars" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block" }} />
+              </div>
+              <h3 style={{ fontFamily: DISPLAY, fontSize: 26, margin: "10px 0 8px", color: C.white }}>236 g AUW target (CAD estimate) · 33 min calm-air cruise target (unbuilt)</h3>
+              <p style={{ margin: "0 0 6px", color: "#B8BDC9", fontSize: 15, lineHeight: 1.6 }}>3×18650, cell spine: visible cylinders, 39.4 mm waist, amber collars, inverted 25.5 AIO, nothing on top.</p>
+              <p style={{ margin: "0 0 18px", color: C.mutedDark, fontSize: 13.5, lineHeight: 1.6 }}>Every M35-LR mass is a CAD estimate; the 236 g target is under the 250 g FAA threshold (14 CFR 44809 under 250 g; registration and Remote ID at or over 250 g; Part 107 for any flight for pay). The 33 min figure is an unbuilt calm-air cruise target, not a flight result. $749 target build · indicative, not for public sale.</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: "auto" }}>
+                <a href="/build-files#m35-lr" style={{ color: "#1A1206", background: "#E8A33D", padding: "10px 16px", borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>View spec card &amp; CAD</a>
+                <a href="/02-airframe/cad/m35-lr-5.0.stl" download style={{ color: C.white, border: "1px solid rgba(255,255,255,0.22)", padding: "10px 16px", borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>Download M35-LR STL</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

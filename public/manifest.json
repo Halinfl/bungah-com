@@ -240,5 +240,101 @@
     "hardware_verified": false,
     "firmware_version": "INAV 9.1.0",
     "source_commit_short": "e519b69b"
+  },
+  "lr": {
+    "name": "Bungah M35-LR",
+    "variant": "5.0-inch cell-spine",
+    "status": "CAD CONCEPT — UNBUILT · NOT FLOWN · NOTHING WEIGHED",
+    "built": false,
+    "flown": false,
+    "measured": false,
+    "auw_target_g": 236,
+    "cruise_endurance": {
+      "target_min": 33,
+      "label": "33 min cruise target (unbuilt)",
+      "basis": "SPECULATION until bench thrust-stand and flight logs"
+    },
+    "target_build_usd": {
+      "value": 749,
+      "status": "INDICATIVE — NOT FOR PUBLIC SALE"
+    },
+    "pack": "3x18650, cell spine",
+    "wheelbase_mm": 225,
+    "frame_stl": {
+      "path": "/02-airframe/cad/m35-lr-5.0.stl",
+      "sha256": "c98f9283741fc3afd35b68c3f0ff30faae0ab714b0e589e4661f261984a5f664",
+      "bytes": 1460582,
+      "mirror_path": "/files/02-airframe/cad/m35-lr-5.0.stl",
+      "triangles": 8656,
+      "watertight": true,
+      "volume_cm3": 23.85,
+      "predicted_mass_g_pa_cf": 26.23
+    },
+    "files": [
+      {
+        "path": "/files/02-airframe/cad/m35-lr.scad",
+        "sha256": "91b94239f5367eaee66ca4bed3dbf5d1f885789ee452770fa61f5db16687eef3",
+        "bytes": 23090,
+        "license": "CERN-OHL-S-2.0"
+      },
+      {
+        "path": "/files/02-airframe/cad/m35-lr-tpu.scad",
+        "sha256": "878544cc6de778886fe7afc40ef59b39f78de280d7713de1647fe075cecbc30a",
+        "bytes": 4663,
+        "license": "CERN-OHL-S-2.0"
+      },
+      {
+        "path": "/files/02-airframe/lr-mass.md",
+        "sha256": "7b5a8931079cbddd54a29d2831ea2c5097f6fd400e9a77254d05afcdada44ad0",
+        "bytes": 5436
+      }
+    ],
+    "renders": [
+      {
+        "path": "/renders/lr-hero.png",
+        "sha256": "cd01f82f116a7cd3ce9bb1baf02dfc355f1854c537dca688a702b6b2eb8195e7",
+        "bytes": 179449
+      },
+      {
+        "path": "/renders/lr-side-ortho.png",
+        "sha256": "8955935076425e6065af13d4248e6b6c01dd1ecebc27f8295235b83ac1a4afd7",
+        "bytes": 110622
+      },
+      {
+        "path": "/renders/lr-top.png",
+        "sha256": "fb4ef3d0590ad29eb83fbfe9b3bcaf685e934c287f07620c951a173ae32be1f1",
+        "bytes": 84807
+      },
+      {
+        "path": "/renders/lr-tail-detail.png",
+        "sha256": "ee118ff254bb9945f34fb79f2a9a92e99d0a2f7027f756896addd44d2ecffcd1",
+        "bytes": 163445
+      },
+      {
+        "path": "/renders/lr-exploded.png",
+        "sha256": "72c35a8f0367e4e67ef0b2c610ac77fb13ccecdea442e757b1eaec0532bc28cf",
+        "bytes": 227205
+      },
+      {
+        "path": "/renders/lr-spec-card.svg",
+        "sha256": "6b525103f053d2d1a738baae144b3fb295ac0c242479d3d8eee6aed0f4d01db5",
+        "bytes": 9540,
+        "note": "33 min labeled CRUISE TARGET, with UNBUILT · NOT FLOWN beneath"
+      }
+    ],
+    "source_repo": "not yet published in Halinfl/bungah-m35e (site-only files)"
+  },
+  "chassis_S": {
+    "name": "Bungah M35-E",
+    "path": "/chassis/S",
+    "status": "current v0.1-prototype, 3.5-inch FDM",
+    "practical_endurance_min": [
+      4,
+      5
+    ],
+    "expected_auw_g": [
+      245,
+      260
+    ]
   }
 }

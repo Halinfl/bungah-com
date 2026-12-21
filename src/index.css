@@ -196,3 +196,16 @@ a:focus-visible {
     -webkit-mask-image: linear-gradient(180deg, black 0%, black 55%, transparent 100%) !important;
   }
 }
+
+/* M35-LR hero: stack the render above the copy on narrow screens */
+@media (max-width: 900px) {
+  .lr-hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding-top: 20px !important;
+    padding-bottom: 36px !important;
+    gap: 18px !important;
+  }
+  .lr-hero-figure {
+    order: -1;
+  }
+}

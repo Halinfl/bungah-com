@@ -112,6 +112,8 @@ export default function App() {
         <Route path="/" element={<Overview />} />
         <Route path="/chassis/S" element={<Overview />} />
         <Route path="/chassis/s" element={<Overview />} />
+        <Route path="/chassis/LR" element={<Overview />} />
+        <Route path="/chassis/lr" element={<Overview />} />
         <Route path="/build-files" element={<BuildFiles />} />
         <Route path="/specs" element={<Specs />} />
         <Route path="/testers" element={<Testers />} />

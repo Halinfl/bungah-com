@@ -5,7 +5,8 @@
 //  - writes dist/build.json {artifact_commit, artifact_tag, site_commit, built, stl_sha256, hex_sha256}.
 //  - writes dist/llms.txt with a build header block above the existing public/llms.txt.
 // Build id and hashes come from src/generated/build-info.json (written by prebuild) and public/manifest.json.
-import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -50,9 +51,41 @@ try {
     writeFileSync(resolve(root, d, "index.html"), cs);
   }
 
+  // /chassis/LR and /chassis/lr serve the Overview with the M35-LR hero (same page as /).
+  const lr = page("/chassis/LR");
+  for (const d of ["dist/chassis/LR", "dist/chassis/lr"]) {
+    mkdirSync(resolve(root, d), { recursive: true });
+    writeFileSync(resolve(root, d, "index.html"), lr);
+  }
+
+  // LR STL digest computed from the served file at build time (never hand-typed).
+  const lrStlPath = resolve(root, "public/02-airframe/cad/m35-lr-5.0.stl");
+  const lrBuf = readFileSync(lrStlPath);
+  const lrBytes = statSync(lrStlPath).size;
+  if (lrBuf.length !== lrBytes) throw new Error("LR STL length mismatch");
+  // Triangle count read from the file: binary STL stores uint32LE at byte offset 80 and satisfies
+  // 84 + tris * 50 === bytes; the served m35-lr-5.0.stl is ASCII STL, so count its "facet normal" records
+  // and require the matching number of "endfacet" records.
+  let lrTris;
+  let lrFormat;
+  if (lrBytes >= 84 && 84 + lrBuf.readUInt32LE(80) * 50 === lrBytes) {
+    lrTris = lrBuf.readUInt32LE(80);
+    lrFormat = "binary";
+  } else {
+    const text = lrBuf.toString("utf8");
+    if (!/^\s*solid\b/.test(text) || !/\bendsolid\b/.test(text)) throw new Error("LR STL is neither a valid binary STL nor an ASCII STL");
+    lrTris = (text.match(/\bfacet\s+normal\b/g) || []).length;
+    const endFacets = (text.match(/\bendfacet\b/g) || []).length;
+    if (lrTris === 0 || endFacets !== lrTris) throw new Error("LR ASCII STL facet count mismatch: " + lrTris + " facet normal vs " + endFacets + " endfacet");
+    lrFormat = "ascii";
+  }
+  const lrMirror = readFileSync(resolve(root, "public/files/02-airframe/cad/m35-lr-5.0.stl"));
+  if (!lrMirror.equals(lrBuf)) throw new Error("LR STL mirror public/files/02-airframe/cad/m35-lr-5.0.stl differs from public/02-airframe/cad/m35-lr-5.0.stl");
+  const lrStl = { file: "m35-lr-5.0.stl", sha256: createHash("sha256").update(lrBuf).digest("hex"), bytes: lrBytes, tris: lrTris, format: lrFormat, source: "bungah-com@" + sha };
+
   writeFileSync(
     resolve(root, "dist/build.json"),
-    JSON.stringify({ artifact_commit: info.artifact_commit, artifact_tag: manifest.version, site_commit: sha, lr_artifact_source: "bungah-com@" + sha, chassis_pins: { "chassis/S": { artifact_tag: "v0.1-prototype", artifact_commit: info.artifact_commit, repo: "Halinfl/bungah-m35e" }, "chassis/LR": { artifact_tag: "v0.2-dev", source: "bungah-com@" + sha, note: "M35-LR CAD is committed in Halinfl/bungah-com only; not yet published in Halinfl/bungah-m35e" } }, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
+    JSON.stringify({ artifact_commit: info.artifact_commit, artifact_tag: manifest.version, site_commit: sha, lr_artifact_source: "bungah-com@" + sha, lr_stl: lrStl, chassis_pins: { "chassis/S": { artifact_tag: "v0.1-prototype", artifact_commit: info.artifact_commit, repo: "Halinfl/bungah-m35e" }, "chassis/LR": { artifact_tag: "v0.2-dev", path: "/chassis/LR", source: "bungah-com@" + sha, note: "M35-LR CAD is committed in Halinfl/bungah-com only; not yet published in Halinfl/bungah-m35e" } }, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
   );
 
   const llmsSrc = readFileSync(resolve(root, "public/llms.txt"), "utf8");
@@ -62,6 +95,8 @@ try {
     "- built: " + info.built,
     "- stl: " + stl.filename + " sha256 " + stl.sha256 + " (" + stl.bytes + " bytes, " + stl.triangles + " tris, " + (stl.watertight ? "watertight" : "NOT watertight") + ")",
     "- hex: " + hex.filename + " sha256 " + hex.sha256 + " (" + hex.firmware_version + ", source " + hex.source_commit_short + ")",
+    "- lr_stl: " + lrStl.file + " sha256 " + lrStl.sha256 + " (" + lrStl.bytes + " bytes, " + lrStl.tris + " tris, " + lrFormat + " STL, source " + lrStl.source + ")",
+    "- M35-LR: v0.2-dev CAD CONCEPT, UNBUILT, source bungah-com@" + sha,
     "- Build guide: https://bungah.com/BUILD-GUIDE.md",
     "- Download STL: https://bungah.com/02-airframe/cad/m35e-frame.stl",
     "- Known issues: https://bungah.com/KNOWN-ISSUES.md",
@@ -70,7 +105,7 @@ try {
     "",
   ].join("\n");
   writeFileSync(resolve(root, "dist/llms.txt"), header + llmsSrc);
-  console.log("prerender: /, /build-files and /chassis/S,/chassis/s prerendered; build.json + llms.txt written; build " + sha);
+  console.log("prerender: /, /build-files, /chassis/S,/chassis/s and /chassis/LR,/chassis/lr prerendered; build.json + llms.txt written; build " + sha);
 } finally {
   rmSync(ssrDir, { recursive: true, force: true });
 }

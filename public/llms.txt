@@ -65,6 +65,7 @@
 
 ## Pricing
 - indicative_pricing: { m35e_kit_usd: 549, m35e_bnf_usd: 658, m35lr_target_build_usd: 749, status: "INDICATIVE — NOT FOR PUBLIC SALE" }   # DECISION-PENDING-PARTNER: M35-E entry-kit default (kit $549 · BNF $658); M35-LR volume target $749
+- pricing_decision: Option B — keep M35-E BNF at $658 (preserves the $91 step-up to the M35-LR $749 target build; no silent price change). "entry kit, thin margin by design (~17.7% at 12% RMA/250u); not the margin SKU". DECISION-PENDING-PARTNER.
 
 ## Legal
 - faa_threshold_g: 250

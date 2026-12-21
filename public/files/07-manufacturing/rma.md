@@ -1,3 +1,6 @@
+> SUPERSEDED — this is the frozen v0.1-prototype artifact at 77b1031 and is not
+> current. See /chassis/LR for v0.2-dev. Kept for traceability only.
+
 # M35-E RMA Reserve, Triage & Screwdriver-Repairable Spares Policy (v0.1-prototype)
 
 Program state: **PROTOTYPE (v0.1-prototype)**. Indicative pricing is **`$868` Assembled / `$658` Kit (`INDICATIVE` — not final)**. For private tester group spares shipped with files, see `10-review/tester-reports/spares-budget.md`.

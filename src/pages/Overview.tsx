@@ -254,7 +254,7 @@ export default function Overview() {
               </div>
               <h3 style={{ fontFamily: DISPLAY, fontSize: 26, margin: "10px 0 8px", color: C.white }}>245–260 g · 4–5 min</h3>
               <p style={{ margin: "0 0 18px", color: C.mutedDark, fontSize: 15, lineHeight: 1.6 }}>Expected mass and practical endurance, range only; never flown. The original 3.5-inch FDM-printed INAV prototype stays live at /chassis/S as the baseline.</p>
-              {/* DECISION-PENDING-PARTNER: M35-E entry-kit pricing default (kit $549 · BNF $658), indicative, not for public sale, never final. */}
+              {/* DECISION-PENDING-PARTNER: Option B — M35-E entry kit $549 · BNF $658 (BNF kept at $658), indicative, not for public sale, never final. Entry kit, thin margin by design (~17.7% at 12% RMA/250u); not the margin SKU. See 08-business/pricing-memo.md. */}
               <p style={{ margin: "-8px 0 18px", color: C.white, fontSize: 14.5, lineHeight: 1.6 }}><strong>Entry kit: kit $549 · BNF $658</strong> <span style={{ color: C.mutedDark }}>· indicative, not for public sale</span></p>
               <div style={{ marginTop: "auto" }}>
                 <a href="/chassis/S" style={{ color: C.white, border: "1px solid rgba(255,255,255,0.22)", padding: "10px 16px", borderRadius: 999, fontSize: 13, fontWeight: 600, textDecoration: "none", display: "inline-block" }}>Open chassis/S (M35-E)</a>
@@ -468,7 +468,7 @@ export default function Overview() {
                         rel="noopener noreferrer"
                         style={{ color: C.amber, textDecoration: "underline" }}
                       >
-                        DJI USA store, $759 base
+                        Focus Global Digital Limited, authorized DJI reseller (djiusa.com), $759 base, checked 2026-12-21
                       </a>
                       )
                     </>,

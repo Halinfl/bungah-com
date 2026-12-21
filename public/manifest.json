@@ -275,14 +275,14 @@
     "files": [
       {
         "path": "/files/02-airframe/cad/m35-lr.scad",
-        "sha256": "91b94239f5367eaee66ca4bed3dbf5d1f885789ee452770fa61f5db16687eef3",
-        "bytes": 23090,
+        "sha256": "585e0f38b8702c0efcf487a082ef3aa19de0690286e2eb175856bb60c9472ada",
+        "bytes": 23133,
         "license": "CERN-OHL-S-2.0"
       },
       {
         "path": "/files/02-airframe/cad/m35-lr-tpu.scad",
-        "sha256": "878544cc6de778886fe7afc40ef59b39f78de280d7713de1647fe075cecbc30a",
-        "bytes": 4663,
+        "sha256": "a49e5cb95964097ab0370bfaa7f34d8b73b706f554e4dba218331068c47bf2b0",
+        "bytes": 4706,
         "license": "CERN-OHL-S-2.0"
       },
       {

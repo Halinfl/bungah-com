@@ -114,3 +114,29 @@ const tmp = issuesPath + ".tmp";
 writeFileSync(tmp, JSON.stringify(issues, null, 2) + "\n");
 renameSync(tmp, issuesPath);
 console.log("prebuild: issues.json " + issues.length + " issues; build " + commit + " " + built);
+
+// ---- SUPERSEDED banners on stale mirrored v0.1 docs served under /files/ ----
+// The copies in this repo checkout carry the banner; Halinfl/bungah-m35e@77b1031 is never edited.
+// Idempotent: a banner is added only when missing, and duplicated banners fail the build.
+const SUPERSEDED_BANNER =
+  "> SUPERSEDED — this is the frozen v0.1-prototype artifact at 77b1031 and is not\n" +
+  "> current. See /chassis/LR for v0.2-dev. Kept for traceability only.\n\n";
+const SUPERSEDED_DOCS = [
+  "public/files/ROADMAP.md",
+  "public/files/README.md",
+  "public/files/CHANGELOG.md",
+  "public/files/07-manufacturing/rma.md",
+];
+for (const rel of SUPERSEDED_DOCS) {
+  const p = resolve(root, rel);
+  if (!existsSync(p)) fail("superseded doc missing: " + rel);
+  let text = readFileSync(p, "utf8");
+  if (!text.startsWith(SUPERSEDED_BANNER)) {
+    text = SUPERSEDED_BANNER + text.replace(/^(?:> SUPERSEDED[^\n]*\n(?:>[^\n]*\n)*\n?)+/, "");
+    writeFileSync(p, text);
+    console.log("prebuild: prepended SUPERSEDED banner to " + rel);
+  }
+  const count = text.split("> SUPERSEDED — this is the frozen v0.1-prototype artifact").length - 1;
+  if (count !== 1) fail("SUPERSEDED banner count " + count + " in " + rel);
+}
+console.log("prebuild: SUPERSEDED banner present once on " + SUPERSEDED_DOCS.length + " stale mirrored docs under public/files/");

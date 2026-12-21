@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CERN-OHL-S-2.0
 // ============================================================================
 // Bungah M35-LR "Cell-Spine" Sub-250g Long-Range Chassis
 // License: CERN-OHL-S-2.0 | Units: millimeters (mm) | Manifold CSG

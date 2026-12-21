@@ -346,7 +346,7 @@ export default function Specs() {
           <H2>Indicative pricing</H2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
             {[
-              // DECISION-PENDING-PARTNER: M35-E entry-kit default below (kit $549 · BNF $658), indicative, not for public sale, never final.
+              // DECISION-PENDING-PARTNER: Option B — M35-E entry kit $549 · BNF $658 (BNF kept at $658), indicative, not for public sale, never final. Entry kit, thin margin by design (~17.7% at 12% RMA/250u); not the margin SKU. See 08-business/pricing-memo.md.
               { k: "Kit", p: "$549", d: "M35-E entry kit: parts and printed frame, for builders who assemble it themselves." },
               { k: "BNF", p: "$658", d: "M35-E bind-and-fly: built and bench-tested, ready to bind, once production is reached." },
             ].map((x) => (

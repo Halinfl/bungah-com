@@ -154,6 +154,22 @@
     {
       "source": "/build-files/",
       "destination": "/build-files/index.html"
+    },
+    {
+      "source": "/chassis/LR",
+      "destination": "/chassis/LR/index.html"
+    },
+    {
+      "source": "/chassis/LR/",
+      "destination": "/chassis/LR/index.html"
+    },
+    {
+      "source": "/chassis/lr",
+      "destination": "/chassis/lr/index.html"
+    },
+    {
+      "source": "/chassis/lr/",
+      "destination": "/chassis/lr/index.html"
     }
   ]
 }

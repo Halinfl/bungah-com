@@ -1,3 +1,6 @@
+> SUPERSEDED — this is the frozen v0.1-prototype artifact at 77b1031 and is not
+> current. See /chassis/LR for v0.2-dev. Kept for traceability only.
+
 PROTOTYPE. Zero parts weighed. Expect 245-260 g and 4-5 min. PIDs untuned. Printed-frame vibration unresolved.
 
 # M35-E — Public prototype release (v0.1)

@@ -1,3 +1,6 @@
+> SUPERSEDED — this is the frozen v0.1-prototype artifact at 77b1031 and is not
+> current. See /chassis/LR for v0.2-dev. Kept for traceability only.
+
 # M35-E Roadmap — From `v0.1-prototype` to DJI Mini-Class Standards
 
 **Status:** `PLANNING / TARGETS ONLY` — nothing beyond `v0.1-prototype` (`dd967cc`) is built, weighed, or flown. Every target below is a physics-bounded engineering goal, not a guaranteed spec or ship date.

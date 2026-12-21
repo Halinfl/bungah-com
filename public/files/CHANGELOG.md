@@ -1,3 +1,6 @@
+> SUPERSEDED — this is the frozen v0.1-prototype artifact at 77b1031 and is not
+> current. See /chassis/LR for v0.2-dev. Kept for traceability only.
+
 # CHANGELOG — M35-E Program (`v0.1-prototype`)
 
 All six program revisions from initial feasibility through the frozen `v0.1-prototype` private tester release (superseded study artifacts archived under `archive/pre-v0.1-studies/`).

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CERN-OHL-S-2.0
 // ============================================================================
 // Bungah M35-LR "Cell-Spine" — 95A TPU Accessory Set
 // End caps, collar friction pads, camera yoke, GNSS mast, landing skids

@@ -264,8 +264,8 @@
     "wheelbase_mm": 225,
     "frame_stl": {
       "path": "/02-airframe/cad/m35-lr-5.0.stl",
-      "sha256": "c98f9283741fc3afd35b68c3f0ff30faae0ab714b0e589e4661f261984a5f664",
-      "bytes": 1460582,
+      "sha256": "1d4e14f0093165860ab3cb12d404bda7cf493edb337bc7d4d97b6f6825e4ec3f",
+      "bytes": 432884,
       "mirror_path": "/files/02-airframe/cad/m35-lr-5.0.stl",
       "triangles": 8656,
       "watertight": true,
@@ -330,7 +330,7 @@
         "note": "24–28 min outdoor est · 33 min labeled CRUISE TARGET, with UNBUILT · NOT FLOWN beneath"
       }
     ],
-    "source_repo": "Halinfl/bungah-m35e@521afc5 (v0.2-dev; byte-identical copies served here)"
+    "source_repo": "Halinfl/bungah-m35e@e67d8f5 (v0.2-dev; byte-identical copies served here)"
   },
   "chassis_S": {
     "name": "Bungah M35-E",

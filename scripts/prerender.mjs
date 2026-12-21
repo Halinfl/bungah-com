@@ -36,7 +36,44 @@ try {
     let html = template.replace(/[ \t]*<meta name="build"[^>]*>\n?/g, "");
     if (!html.includes("</head>")) throw new Error("dist/index.html has no </head>");
     html = html.replace("</head>", '  <meta name="build" content="' + info.artifact_commit + '" />\n  </head>');
-    return html.replace(empty, '<div id="root">\n' + appHtml + "\n</div>");
+    html = html.replace(empty, '<div id="root">\n' + appHtml + "\n</div>");
+    return alignHeroPreload(html, url);
+  };
+
+  // Hero preload alignment (LCP): React 19 SSR emits <link rel="preload" as="image"> for every <img>,
+  // including the unhashed /renders/lr-hero.png lineup thumbnail, which the LCP <picture> never uses
+  // (it renders the Vite-hashed /assets/lr-hero-*.png). Drop every body-level image preload React emitted,
+  // keep the below-the-fold ones, and on pages whose LCP is the M35-LR <picture> (/, /chassis/LR, /chassis/lr)
+  // put responsive <head> preloads that name the exact hashed URLs from that <picture>.
+  // /chassis/S keeps the M35-E hero (/renders/hero-drone.png) as its LCP preload.
+  const alignHeroPreload = (html, url) => {
+    const emitted = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"\s*\/?>\n?/g)];
+    html = html.replace(/<link rel="preload" as="image" href="[^"]+"\s*\/?>\n?/g, "");
+    const isLrHeroPage = !/^\/chassis\/s\/?$/i.test(url) && !/^\/build-files\/?$/i.test(url);
+    const headLinks = [];
+    if (isLrHeroPage) {
+      const pic = html.match(/<picture class="lr-hero-picture">([\s\S]*?)<\/picture>/);
+      if (!pic) throw new Error("LR hero <picture> not found on " + url);
+      const mobile = pic[1].match(/<source media="\(max-width: 640px\)" srcSet="([^"]+)"/);
+      const desktop = pic[1].match(/<img[^>]* src="([^"]+)"/);
+      if (!mobile || !desktop) throw new Error("LR hero <picture> sources not found on " + url);
+      for (const u of [mobile[1], desktop[1]]) {
+        if (!/^\/assets\/lr-hero[^"]*\.png$/.test(u) || !existsSync(resolve(root, "dist" + u))) throw new Error("LR hero hashed asset missing: " + u);
+      }
+      headLinks.push('<link rel="preload" as="image" href="' + mobile[1] + '" media="(max-width: 640px)" fetchpriority="high" />');
+      headLinks.push('<link rel="preload" as="image" href="' + desktop[1] + '" media="(min-width: 641px)" fetchpriority="high" />');
+    }
+    for (const m of emitted) {
+      if (/^\/renders\/lr-hero(-mobile)?\.png$/.test(m[1])) continue; // stale unhashed LR hero preload
+      if (isLrHeroPage && m[1] === "/renders/hero-drone.png") {
+        // below the fold on LR pages: still hinted, but never ahead of the LCP hero
+        html = html.replace('<div id="root">\n', '<div id="root">\n<link rel="preload" as="image" href="' + m[1] + '" fetchpriority="low"/>\n');
+        continue;
+      }
+      html = html.replace('<div id="root">\n', '<div id="root">\n' + m[0].replace(/\n$/, "") + "\n");
+    }
+    if (headLinks.length) html = html.replace("  </head>", headLinks.map((l) => "    " + l + "\n").join("") + "  </head>");
+    return html;
   };
 
   writeFileSync(indexPath, page("/"));
@@ -86,13 +123,13 @@ try {
 
   writeFileSync(
     resolve(root, "dist/build.json"),
-    JSON.stringify({ artifact_commit: info.artifact_commit, artifact_tag: manifest.version, site_commit: sha, lr_artifact_source: PIN.LR_ARTIFACT_REPO + "@" + PIN.LR_ARTIFACT_PIN, lr_stl: lrStl, chassis_pins: { "chassis/S": { artifact_tag: "v0.1-prototype", artifact_commit: info.artifact_commit, repo: "Halinfl/bungah-m35e" }, "chassis/LR": { artifact_tag: "v0.2-dev", path: "/chassis/LR", repo: PIN.LR_ARTIFACT_REPO, artifact_commit: PIN.LR_ARTIFACT_PIN, artifact_commit_full: PIN.LR_ARTIFACT_PIN_FULL, source: PIN.LR_ARTIFACT_REPO + "@" + PIN.LR_ARTIFACT_PIN, note: "M35-LR CAD, mass sheet and renders are published in Halinfl/bungah-m35e at " + PIN.LR_ARTIFACT_PIN + " (byte-identical to the files served here); chassis/S stays pinned to v0.1-prototype " + info.artifact_commit } }, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256 }) + "\n",
+    JSON.stringify({ artifact_commit: info.artifact_commit, artifact_tag: PIN.ARTIFACT_TAG, site_commit: sha, lr_artifact_source: PIN.LR_ARTIFACT_REPO + "@" + PIN.LR_ARTIFACT_PIN, lr_stl: lrStl, chassis_pins: { "chassis/S": { artifact_tag: PIN.ARTIFACT_TAG, artifact_commit: info.artifact_commit, repo: "Halinfl/bungah-m35e" }, "chassis/LR": { artifact_tag: "v0.2-dev", path: "/chassis/LR", repo: PIN.LR_ARTIFACT_REPO, artifact_commit: PIN.LR_ARTIFACT_PIN, artifact_commit_full: PIN.LR_ARTIFACT_PIN_FULL, source: PIN.LR_ARTIFACT_REPO + "@" + PIN.LR_ARTIFACT_PIN, note: "M35-LR CAD, mass sheet and renders are published in Halinfl/bungah-m35e at " + PIN.LR_ARTIFACT_PIN + " (byte-identical to the files served here); chassis/S stays pinned to " + PIN.ARTIFACT_TAG + " " + info.artifact_commit } }, built: info.built, stl_sha256: stl.sha256, hex_sha256: hex.sha256, built_with: { node: process.versions.node, builder: process.env.VERCEL_DEPLOYMENT_ID ? "vercel" : "local", vercel: process.env.VERCEL_DEPLOYMENT_ID || "prebuilt" } }) + "\n",
   );
 
   const llmsSrc = readFileSync(resolve(root, "public/llms.txt"), "utf8");
   const header = [
     "# Build",
-    "- artifact: " + info.artifact_commit + " (tag " + manifest.version + ") · site: " + sha,
+    "- artifact: " + info.artifact_commit + " (tag " + PIN.ARTIFACT_TAG + ") · site: " + sha,
     "- built: " + info.built,
     "- stl: " + stl.filename + " sha256 " + stl.sha256 + " (" + stl.bytes + " bytes, " + stl.triangles + " tris, " + (stl.watertight ? "watertight" : "NOT watertight") + ")",
     "- hex: " + hex.filename + " sha256 " + hex.sha256 + " (" + hex.firmware_version + ", source " + hex.source_commit_short + ")",

@@ -161,7 +161,7 @@ export default function BuildFiles() {
               </a>
             ))}
           </div>
-          <p style={{ margin: "-8px 0 18px", color: "#9AA0AC", fontSize: 12.5, lineHeight: 1.6 }}>Source: the M35-LR CAD, mass sheet and renders are published in <a href="https://github.com/Halinfl/bungah-m35e/tree/521afc5" target="_blank" rel="noreferrer" style={{ color: "#E8A33D" }}>Halinfl/bungah-m35e at 521afc5</a> (v0.2-dev), byte-identical to the files served here; <a href="/build.json" style={{ color: "#E8A33D" }}>build.json</a> names that commit as <code>lr_artifact_source</code>. The M35-E files at chassis/S stay pinned to v0.1-prototype 77b1031.</p>
+          <p style={{ margin: "-8px 0 18px", color: "#9AA0AC", fontSize: 12.5, lineHeight: 1.6 }}>Source: the M35-LR CAD, mass sheet and renders are published in <a href="https://github.com/Halinfl/bungah-m35e/tree/e67d8f5" target="_blank" rel="noreferrer" style={{ color: "#E8A33D" }}>Halinfl/bungah-m35e at e67d8f5</a> (v0.2-dev), byte-identical to the files served here; <a href="/build.json" style={{ color: "#E8A33D" }}>build.json</a> names that commit as <code>lr_artifact_source</code>. The M35-E files at chassis/S stay pinned to 77b1031 (tag v0.1.1-prototype).</p>
           <img
             src="/renders/lr-spec-card.svg"
             alt="M35-LR cell-spine spec card: 236 g AUW target, 24–28 min outdoor est · 33 min cruise target (unbuilt), 3x18650 cell-spine pack, $749 target build, engineering callouts and plan view."

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { FOOTER_BUILD_LINE } from "./data/artifacts";
-import { BANNER, C, DISPLAY, GITHUB_ISSUES, GITHUB_REPO, MONO, SANS, TABS } from "./data/site";
+import { BANNER, DUAL_BANNER, LR_BANNER, C, DISPLAY, GITHUB_ISSUES, GITHUB_REPO, MONO, SANS, TABS } from "./data/site";
 import { Mono, wrap } from "./components/ui";
 import Overview from "./pages/Overview";
 import BuildFiles from "./pages/BuildFiles";
@@ -18,10 +18,20 @@ export default function App() {
 
   const tab = TABS.find((t) => t.path === location.pathname) || TABS[0];
 
+  // Route-aware honesty banner + header badge: M35-LR pages (/, /chassis/LR) show the LR estimate,
+  // M35-E v0.1 pages (/chassis/S, /specs, /testers) keep the v0.1 banner, /build-files names both.
+  const routePath = location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+  const isM35ERoute = routePath === "/chassis/s" || routePath === "/specs" || routePath === "/testers";
+  const isDualRoute = routePath === "/build-files";
+  const isLrRoute = !isM35ERoute && !isDualRoute; // "/", "/chassis/lr", "/overview" and the catch-all all render the M35-LR Overview
+  const banner = isLrRoute ? LR_BANNER : isDualRoute ? DUAL_BANNER : BANNER;
+  const badge = isLrRoute ? "M35-LR · v0.2-dev" : isDualRoute ? "M35-LR + M35-E" : "M35-E · v0.1";
+  const pageTitle = routePath === "/chassis/s" ? "Bungah M35-E — Open-source 3.5-inch prototype drone kit" : tab.title;
+
   useEffect(() => {
-    document.title = tab.title;
+    document.title = pageTitle;
     window.scrollTo(0, 0);
-  }, [tab]);
+  }, [tab, pageTitle]);
 
   useEffect(() => {
     if (!agentOpen) return;
@@ -60,7 +70,7 @@ export default function App() {
   return (
     <div style={{ fontFamily: SANS, background: C.paper, color: C.text, minHeight: "100vh" }}>
       <div className="status-banner" role="note" style={{ background: C.amberDeep, color: "#1A1206", padding: "8px 16px", textAlign: "center", position: "relative", zIndex: 6 }}>
-        <span style={{ fontFamily: MONO, fontSize: 12.5, fontWeight: 500, letterSpacing: "0.02em" }}>{BANNER}</span>
+        <span style={{ fontFamily: MONO, fontSize: 12.5, fontWeight: 500, letterSpacing: "0.02em" }}>{banner}</span>
       </div>
 
       <header style={{ background: "rgba(5,6,8,0.92)", borderBottom: "1px solid " + C.hairDark, position: "sticky", top: 0, zIndex: 5, backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
@@ -68,7 +78,7 @@ export default function App() {
           <button type="button" onClick={() => navigate("/")} style={{ background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 10, minHeight: 44, padding: 0 }}>
             <span aria-hidden style={{ width: 10, height: 10, borderRadius: 2, background: C.amber, transform: "rotate(45deg)", display: "inline-block" }} />
             <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 22, letterSpacing: "-0.03em", color: C.white }}>BUNGAH</span>
-            <Mono color={C.amber}>M35-E · v0.1</Mono>
+            <Mono color={C.amber}>{badge}</Mono>
           </button>
           <nav className="site-nav" aria-label="Main" style={{ display: "flex", flexWrap: "wrap", gap: 4, padding: 4, borderRadius: 999, border: "1px solid " + C.hairDark, background: "rgba(255,255,255,0.03)" }}>
             {TABS.map((t) => (

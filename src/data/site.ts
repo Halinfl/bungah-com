@@ -25,13 +25,19 @@ export const MONO = "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Conso
 
 export const BANNER =
   "PROTOTYPE. Zero parts weighed. Expect 245-260 g and 4-5 min. PIDs untuned. Printed-frame vibration unresolved.";
+// M35-LR v0.2-dev pages (/, /chassis/LR, /chassis/lr): CAD concept, unbuilt.
+export const LR_BANNER =
+  "CAD CONCEPT · UNBUILT. Zero parts weighed or flown. Target 236 g and 24–28 min outdoor est. · 33 min calm-air (unverified). M35-E v0.1 at /chassis/S.";
+// /build-files lists both the M35-LR v0.2-dev files and the M35-E v0.1-prototype files, so it names both.
+export const DUAL_BANNER =
+  "TWO CHASSIS. M35-LR v0.2-dev: CAD CONCEPT · UNBUILT, target 236 g, 24–28 min outdoor est. · 33 min calm-air (unverified). M35-E v0.1 PROTOTYPE: zero parts weighed, expect 245-260 g and 4-5 min.";
 export const RENDER_LABEL = "CONCEPT RENDER · UNFLOWN PROTOTYPE · ZERO PARTS WEIGHED";
 export const CAD_LABEL = "CAD RENDER — UNBUILT PROTOTYPE · ZERO PARTS WEIGHED";
 
 export type Tab = "overview" | "files" | "specs" | "testers";
 
 export const TABS: { id: Tab; path: string; label: string; title: string }[] = [
-  { id: "overview", path: "/", label: "Overview", title: "Bungah M35-E — Open-source 3.5-inch prototype drone kit" },
+  { id: "overview", path: "/", label: "Overview", title: "Bungah — Open-source sub-250 g drone kits (M35-LR & M35-E)" },
   { id: "files", path: "/build-files", label: "Build Files", title: "Build Files — Bungah M35-E v0.1-prototype" },
   { id: "specs", path: "/specs", label: "Specs & Known Issues", title: "Specs & Known Issues — Bungah M35-E v0.1-prototype" },
   { id: "testers", path: "/testers", label: "Tester Cohort", title: "Tester Cohort — Bungah M35-E v0.1-prototype" },

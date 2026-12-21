@@ -29,6 +29,31 @@ try {
   const empty = '<div id="root"></div>';
   if (!template.includes(empty)) throw new Error("dist/index.html does not contain an empty root div");
 
+  // Per-route <head> copy. index.html carries the M35-LR copy (/, /chassis/LR, /chassis/lr).
+  // M35-E v0.1 routes (/chassis/S, /chassis/s, /specs, /testers) keep the original M35-E title/description/OG copy.
+  // /build-files lists both chassis, so its description names both.
+  const M35E_HEAD = [
+    ["<title>Bungah — Open-source sub-250 g drone kits (M35-LR &amp; M35-E)</title>", "<title>Bungah M35-E — Open-source 3.5-inch prototype drone kit</title>"],
+    ["Bungah M35-LR v0.2-dev: open-source 5-inch cell-spine drone, CAD concept · unbuilt, zero parts weighed, 236 g target, 24–28 min outdoor est. · 33 min calm-air (unverified). M35-E v0.1 at /chassis/S, 4–5 min practical. Not for public sale.", "Bungah M35-E v0.1-prototype: honeybadger-inspired, repairable, open-source 3.5-inch INAV quadrotor. Zero parts weighed. Expect 245-260 g and 4-5 min practical. Not for public sale."],
+    ['<meta property="og:title" content="Bungah M35-LR — Own the sky. Fix what breaks." />', '<meta property="og:title" content="Bungah M35-E — Own the sky. Fix what breaks." />'],
+    ['<meta name="twitter:title" content="Bungah M35-LR — Own the sky. Fix what breaks." />', '<meta name="twitter:title" content="Bungah M35-E — Own the sky. Fix what breaks." />'],
+    ["Open-source 5-inch cell-spine drone. CAD concept · unbuilt, zero parts weighed, 236 g target, 24–28 min outdoor est. · 33 min calm-air (unverified). M35-E v0.1 at /chassis/S, 4–5 min practical. Not for public sale.", "Open-source 3.5-inch FDM quadrotor kit. PROTOTYPE. Zero parts weighed. Expect 245-260 g and 4-5 min. PIDs untuned. Printed-frame vibration unresolved."],
+    ["Open-source 5-inch cell-spine drone. CAD concept · unbuilt, zero parts weighed, 236 g target, 24–28 min outdoor est. · 33 min calm-air (unverified). M35-E v0.1 at /chassis/S, 4–5 min practical. Not for public sale.", "Open-source 3.5-inch FDM quadrotor kit. Prototype. Zero parts weighed. 4-5 min practical. Not for public sale."],
+  ];
+  const routeHead = (html, url) => {
+    const r = url.replace(/\/+$/, "").toLowerCase() || "/";
+    if (r === "/chassis/s" || r === "/specs" || r === "/testers") {
+      for (const [from, to] of M35E_HEAD) {
+        if (!html.includes(from)) throw new Error("head copy not found for " + url + ": " + from.slice(0, 60));
+        html = html.replace(from, to);
+      }
+      if (r === "/chassis/s") html = html.replace('<link rel="canonical" href="https://bungah.com/" />', '<link rel="canonical" href="https://bungah.com/chassis/S" />');
+    } else if (r === "/build-files") {
+      html = html.replace("<title>Bungah — Open-source sub-250 g drone kits (M35-LR &amp; M35-E)</title>", "<title>Build Files — Bungah M35-LR &amp; M35-E</title>");
+    }
+    return html;
+  };
+
   const page = (url) => {
     let appHtml = render(url);
     // One tag per line so line-based checks (grep) see each string on its own line.
@@ -37,7 +62,7 @@ try {
     if (!html.includes("</head>")) throw new Error("dist/index.html has no </head>");
     html = html.replace("</head>", '  <meta name="build" content="' + info.artifact_commit + '" />\n  </head>');
     html = html.replace(empty, '<div id="root">\n' + appHtml + "\n</div>");
-    return alignHeroPreload(html, url);
+    return routeHead(alignHeroPreload(html, url), url);
   };
 
   // Hero preload alignment (LCP): React 19 SSR emits <link rel="preload" as="image"> for every <img>,
@@ -49,7 +74,7 @@ try {
   const alignHeroPreload = (html, url) => {
     const emitted = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"\s*\/?>\n?/g)];
     html = html.replace(/<link rel="preload" as="image" href="[^"]+"\s*\/?>\n?/g, "");
-    const isLrHeroPage = !/^\/chassis\/s\/?$/i.test(url) && !/^\/build-files\/?$/i.test(url);
+    const isLrHeroPage = !/^\/chassis\/s\/?$/i.test(url) && !/^\/build-files\/?$/i.test(url) && !/^\/(specs|testers)\/?$/i.test(url);
     const headLinks = [];
     if (isLrHeroPage) {
       const pic = html.match(/<picture class="lr-hero-picture">([\s\S]*?)<\/picture>/);
@@ -94,6 +119,15 @@ try {
   for (const d of ["dist/chassis/LR", "dist/chassis/lr"]) {
     mkdirSync(resolve(root, d), { recursive: true });
     writeFileSync(resolve(root, d, "index.html"), lr);
+  }
+
+  // /specs and /testers are M35-E v0.1 pages: prerender them so their static HTML carries the v0.1 banner/badge
+  // (they used to fall back to the "/" HTML). vercel.json rewrites them to these files.
+  for (const r of ["specs", "testers"]) {
+    const html = page("/" + r);
+    mkdirSync(resolve(root, "dist/" + r), { recursive: true });
+    writeFileSync(resolve(root, "dist/" + r, "index.html"), html);
+    writeFileSync(resolve(root, "dist/" + r + ".html"), html);
   }
 
   // LR STL digest computed from the served file at build time (never hand-typed).

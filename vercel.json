@@ -109,19 +109,19 @@
     },
     {
       "source": "/specs",
-      "destination": "/index.html"
+      "destination": "/specs/index.html"
     },
     {
       "source": "/testers",
-      "destination": "/index.html"
+      "destination": "/testers/index.html"
     },
     {
       "source": "/specs/",
-      "destination": "/index.html"
+      "destination": "/specs/index.html"
     },
     {
       "source": "/testers/",
-      "destination": "/index.html"
+      "destination": "/testers/index.html"
     },
     {
       "source": "/overview/",

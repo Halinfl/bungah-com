@@ -219,3 +219,18 @@ a:focus-visible {
     linear-gradient(180deg, transparent 0%, #000 9%, #000 90%, transparent 100%);
   mask-composite: intersect;
 }
+
+/* Hero frame: 16:9 Dark Studio Hero on desktop/tablet, 900x1100 portrait crop on phones */
+.lr-hero-frame {
+  aspect-ratio: 16 / 9;
+}
+.lr-hero-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 640px) {
+  .lr-hero-frame {
+    aspect-ratio: 900 / 1100;
+  }
+}

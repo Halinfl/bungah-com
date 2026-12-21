@@ -298,6 +298,12 @@
         "bytes": 513612
       },
       {
+        "path": "/renders/lr-hero-mobile.png",
+        "sha256": "a0b56204fd61c5306a43c41ddb8bd59dc5fe068eb865e1858c027f3a8e036e4f",
+        "bytes": 505314,
+        "note": "900x1100 portrait crop of lr-hero.png for the <=640px <picture> source; CONCEPT RENDER, UNBUILT"
+      },
+      {
         "path": "/renders/lr-side-ortho.png",
         "sha256": "1210d2f3f3db667e823cdea4d1aa843c8ff82fa4f1aa22a0597bedda59948417",
         "bytes": 113399

@@ -3,6 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { HERO_STL_LINE, STL } from "../data/artifacts";
 import { BINARY, C, DISPLAY, GITHUB_ISSUES, GITHUB_REPO, MONO, RENDER_LABEL, SCENARIOS, SPARES } from "../data/site";
 import { Brackets, Btn, H2, Lead, Mono, Pill, Render, Serif, wrap } from "../components/ui";
+// Content-hashed by Vite at build (-> /assets/lr-hero-<hash>.png); canonical copies stay in public/renders/ for direct download.
+import lrHeroDesktop from "../../public/renders/lr-hero.png";
+import lrHeroMobile from "../../public/renders/lr-hero-mobile.png";
 
 export default function Overview() {
   const navigate = useNavigate();
@@ -214,15 +217,19 @@ export default function Overview() {
             <figure className="lr-hero-figure" style={{ margin: 0, position: "relative" }}>
               {/* Dark Studio Hero: opaque 1280x720 16:9 render. Show the full frame (no crop) and feather the
                   studio edges with a mask so the image background blends into the hero backdrop. */}
-              <div className="lr-hero-frame" style={{ position: "relative", width: "100%", aspectRatio: "16 / 9" }}>
+              {/* 16:9 on desktop/tablet; 900x1100 portrait crop at <=640px (see .lr-hero-frame in index.css). */}
+              <div className="lr-hero-frame" style={{ position: "relative", width: "100%" }}>
+                <picture className="lr-hero-picture">
+                <source media="(max-width: 640px)" srcSet={lrHeroMobile} width={900} height={1100} />
                 <img
                   className="lr-hero-img"
-                  src="/renders/lr-hero.png"
+                  src={lrHeroDesktop}
                   alt="Concept render, unbuilt: M35-LR 5-inch cell-spine quadrotor in a dark studio, three-quarter front view, showing the exposed 3x18650 cell spine, amber collars and 5-inch props"
                   width={1280}
                   height={720}
                   style={{ display: "block", width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }}
                 />
+                </picture>
               </div>
               <figcaption style={{ marginTop: 10, textAlign: "right" }}>
                 <Mono color="#C9CDD6" spacing="0.08em">M35-LR · CONCEPT RENDER · UNBUILT</Mono>
